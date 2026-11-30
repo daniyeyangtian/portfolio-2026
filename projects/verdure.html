@@ -85,14 +85,17 @@
   /* the neighbouring (cloned) slides sit edge to edge with the visible one; at fractional zoom their
      dark or light edge bled half a device pixel into the viewport as a grey line, so trim the edges */
   .iter-carousel .iter-viewport { clip-path: inset(0 1.5px); }
-  .iter-slide { background: #fff; }
+  .iter-slide { background: linear-gradient(90deg, #f5f5f5 50%, #1c1c1c 50%); }
   .iter-slide p { margin: 0; }
-  .iter-text { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .iter-half { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+  .iter-text { position: absolute; z-index: 1; }
   .iter-t { font: 500 22px/27px 'Instrument Sans', sans-serif; color: #000; }
-  .iter-n { font: 400 15px/18px 'Instrument Sans', sans-serif; color: #737373; margin-top: 10px !important; }
-  .iter-n + .iter-n { margin-top: 15px !important; }
-  .iter-n + .iter-t { margin-top: 36px !important; }
-  .iter-ui { position: absolute; border-radius: 11px; object-fit: cover; }
+  .iter-n { font: 400 15px/normal 'Instrument Sans', sans-serif; color: #737373; margin-top: 10px !important; }
+  .iter-n + .iter-n { margin-top: 12px !important; }
+  .iter-dark .iter-t { color: #fff; }
+  .iter-dark .iter-n { color: #dcdbd6; }
+  .iter-ui { position: absolute; left: 0; transform-origin: 50% 0; }
+  .iter-ui img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
   .iter-l { position: absolute; font: 500 12.9px/normal 'Instrument Sans', sans-serif; color: #757575; }
   /* Final Screens · flow cards, and the flow they open */
   .fl-box .fl-bg { position: absolute; inset: 0; background: #f4f5f5; }
@@ -378,6 +381,15 @@
   // Final Product's render grid (FINAL below): its top and where it ends; the app screens (TILT) go under it
   const FP = { L: -11.79, W: 1234.51, G: 9.2, T: 13969.5 };
   FP.END = FP.T + (FP.W - FP.G) / 2 * 432.85 / 612.65 + FP.G + (FP.W - 3 * FP.G) / 4 * 238 / 336.4;
+  // Iteration: the before / after slides, in a carousel like Clicket's, where Workflows used to start.
+  // Each slide is split in two: before on #f5f5f5, after on #1c1c1c. The words sit at the top of each
+  // half as HTML (titles 22 px, notes 15 px; text from the Figma cards "UI Iteration draft · 1–6"),
+  // and the UI under them is an image (iteration/ui-N-L/R.png, 1000 × 1150, the same background
+  // colour as its half) shown at 1.1 × the half's width. Labels are in image px.
+  // uiTop: where the topmost thing in the images (the V1 / V2 labels, image y 326) shows on the slide
+  const ITER = { top: 15484, slideW: 1180, k: 0.59, zoom: 1.1, uiTop: 220, slides: [{"b": ["Before · V1 and V2", "We did some explorations in terms of the UI styles. V1 and V2 have strong personality, but when we presented the ideas to Flexispot, they appreciated the work but felt like it did not represent their brand exactly.", "Click here to see what we’ve learned from their branding."], "a": ["After · V3", "V3 speaks more closely to FlexiSpot's language and branding. It’s simpler, and can fit in without establishing a new style."], "labels": [["V1", 116.5, 326], ["V2", 537.2, 326]]}, {"b": ["Before", "This block lets people set their desired height. The previous version asked them to drag a dot to adjust the height, but in testing we found people often couldn't land the dot on the mark they wanted."], "a": ["After", "After finding this in testing, we replaced dragging with + and − buttons, which make it easier to reach the exact height people want. We also turned the presets below (Standing, Seated, Custom) into one-tap options, so people can decide quickly."]}, {"b": ["Before", "This screen shows the frame while it changes height. The original used a horizontal indicator. It is meant to let people monitor the height even when they are not in the same room as Verdure, but in testing we found it carried too much information."], "a": ["After", "After testing, we cut the information down a lot and turned it into one large vertical scale. It is more intuitive and easier to check against the real frame."]}, {"b": ["Before", "This component shows how a plant's soil moisture has been changing. The earlier version was made of plain numbers, but we found that wasn't intuitive enough for people."], "a": ["After", "We changed it into a line chart, with today's soil moisture and a yellow tag as the warning."]}, {"b": ["Before", "This screen is where people set their heights at the start, based on their own body. At first we planned to simply put input fields here, but that meant too much repetitive work."], "a": ["After", "In the revised version we kept only the three most important inputs. The three values below are adjusted after a test run to match each person's real setup."]}, {"b": ["Before", "This screen is where people choose the slot for a new plant. The first version simply told them which slots were free, but not what the other options were or why this one was recommended."], "a": ["After", "We added why this slot is the best choice, shown through simple tags. That way people can trust our system more when they choose a slot."]}] };
+  ITER.slideH = Math.round(ITER.uiTop + (1089 - 326) * ITER.k * ITER.zoom + 40);   // image y 1089: the lowest UI
+  ITER.height = ITER.slideH + 452.5;   // title, gap, controls and the space under them, as before
   const CUTS = [
     { from: 2290, to: 4434, cut: 1286 },   // survey chart and interviews: laid out again below
     { from: 4530, to: 5600, cut: 1086 },   // Data Analysis diagrams
@@ -386,16 +398,10 @@
     { from: FP.END, to: FP.END, cut: -1009.2 }, // room for the tilted screens (TILT) under the Final Product renders
     { from: 14640, to: 15160, cut: 524 },  // Final Product: the old lower grid (laid out again in FINAL)
     { from: 15560, to: 17600, cut: -130 }, // Workflows: the old flows and wireframes, replaced by FLOWS (130 px taller)
-    { from: 17993, to: 17993, cut: -1022 }, // room for the Iteration carousel (ITER), opening the UI part
+    { from: 17993, to: 17993, cut: -ITER.height }, // room for the Iteration carousel (ITER), opening the UI part
     { from: 18930, to: 18930, cut: -790 }, // room for the flow players (FLOWS_UI), above the Final Screens bands
     { from: 18930, to: 22673, cut: 3613 }, // where the four static Final Screens bands were (deleted; the flow cards replace them)
   ];
-  // Iteration: the before / after cards (Figma "UI Iteration draft · 1–6" on the "verdure ui" page,
-  // 1276 × 616 each), in a carousel like Clicket's, where Workflows used to start. Each card: the words
-  // on the left as HTML (titles 22 px, notes 15 px, centred top to bottom), the before and after UI on
-  // the right as two images cropped as in Figma (iteration/card-N-L/R.png). ui: [x, y, w, h] and
-  // labels in Figma units; on the page they are × k (the card scaled to the 1180 px slide).
-  const ITER = { top: 15484, height: 1022, slideW: 1180, slideH: 616 * 1180 / 1276, k: 1180 / 1276, slides: [{"text": [["t", "Before · V1 and V2"], ["n", "We did some explorations in terms of the UI styles. V1 and V2 have strong personality, but when we presented the ideas to Flexispot, they appreciated the work but felt like it did not represent their brand exactly."], ["n", "Click here to see what we’ve learned from their branding."], ["t", "After · V3"], ["n", "V3 speaks more closely to FlexiSpot's language and branding. It’s simpler, and can fit in without establishing a new style."]], "ui": [[428, 48, 500, 520], [948, 48, 280, 520]], "labels": [["V1", 455.7, 64], ["V2", 699.6, 64]]}, {"text": [["t", "Before"], ["n", "This block lets people set their desired height. The previous version asked them to drag a dot to adjust the height, but in testing we found people often couldn't land the dot on the mark they wanted."], ["t", "After"], ["n", "After finding this in testing, we replaced dragging with + and − buttons, which make it easier to reach the exact height people want. We also turned the presets below (Standing, Seated, Custom) into one-tap options, so people can decide quickly."]], "ui": [[428, 162, 390, 292], [838, 162, 390, 292]]}, {"text": [["t", "Before"], ["n", "This screen shows the frame while it changes height. The original used a horizontal indicator. It is meant to let people monitor the height even when they are not in the same room as Verdure, but in testing we found it carried too much information."], ["t", "After"], ["n", "After testing, we cut the information down a lot and turned it into one large vertical scale. It is more intuitive and easier to check against the real frame."]], "ui": [[428, 48, 390, 520], [838, 48, 390, 520]]}, {"text": [["t", "Before"], ["n", "This component shows how a plant's soil moisture has been changing. The earlier version was made of plain numbers, but we found that wasn't intuitive enough for people."], ["t", "After"], ["n", "We changed it into a line chart, with today's soil moisture and a yellow tag as the warning."]], "ui": [[428, 174, 390, 269], [838, 174, 390, 269]]}, {"text": [["t", "Before"], ["n", "This screen is where people set their heights at the start, based on their own body. At first we planned to simply put input fields here, but that meant too much repetitive work."], ["t", "After"], ["n", "In the revised version we kept only the three most important inputs. The three values below are adjusted after a test run to match each person's real setup."]], "ui": [[428, 48, 390, 520], [838, 48, 390, 520]]}, {"text": [["t", "Before"], ["n", "This screen is where people choose the slot for a new plant. The first version simply told them which slots were free, but not what the other options were or why this one was recommended."], ["t", "After"], ["n", "We added why this slot is the best choice, shown through simple tags. That way people can trust our system more when they choose a slot."]], "ui": [[428, 48, 390, 520], [838, 48, 390, 520]]}] };
   // the three user flows, exported from the Figma group "Group 3428524" (4044 × 8266)
   const FLOWS = { src: "../assets/verdure/workflows.png", left: 90, top: 15578, width: 1040, height: 1040 * 4298 / 2102 };
   // Final Product as in the Figma group "Group 3428523": two renders on top, four details
@@ -499,13 +505,18 @@
         `<div class="iter-track" style="position:absolute;left:0;top:0;width:${W * n}px;height:${H}px">` +
           `<div class="iter-strip" style="position:absolute;inset:0"><div style="position:relative;width:100%;height:100%">` +
             ITER.slides.map((sl, i) => {
-              const k = ITER.k, n = i + 1;
-              return `<div class="iter-slide" style="position:absolute;left:${i * W}px;top:0;width:${W}px;height:${H}px">` +
-                `<div class="iter-text" style="left:${48 * k}px;width:316px">` +
-                  sl.text.map(([c, t]) => `<p class="iter-${c}">${t}</p>`).join("") + `</div>` +
-                sl.ui.map(([x, y, w, h], j) => `<img class="iter-ui" src="../assets/verdure/iteration/card-${n}-${"LR"[j]}.png?v=4" alt="" draggable="false" style="left:${x * k}px;top:${y * k}px;width:${w * k}px;height:${h * k}px">`).join("") +
-                (sl.labels || []).map(([t, x, y]) => `<p class="iter-l" style="left:${x * k}px;top:${y * k}px">${t}</p>`).join("") +
+              const k = ITER.k, z = ITER.zoom, n = i + 1, half = W / 2, ih = 1150 * k;
+              const side = (words, j) =>
+                `<div class="iter-half${j ? " iter-dark" : ""}" style="left:${j * half}px;width:${half}px">` +
+                  `<div class="iter-ui" style="top:${ITER.uiTop - 326 * k * z}px;width:${half}px;height:${ih}px;transform:scale(${z})">` +
+                    `<img src="../assets/verdure/iteration/ui-${n}-${"LR"[j]}.png?v=5" alt="" draggable="false">` +
+                    (j ? "" : (sl.labels || []).map(([t, x, y]) => `<p class="iter-l" style="left:${x * k}px;top:${y * k}px">${t}</p>`).join("")) +
+                  `</div>` +
+                  `<div class="iter-text" style="left:${120 * k}px;top:${64 * k}px;width:${760 * k}px">` +
+                    words.map((t, m) => `<p class="iter-${m ? "n" : "t"}">${t}</p>`).join("") + `</div>` +
                 `</div>`;
+              return `<div class="iter-slide" style="position:absolute;left:${i * W}px;top:0;width:${W}px;height:${H}px">` +
+                side(sl.b, 0) + side(sl.a, 1) + `</div>`;
             }).join("") +
           `</div></div></div></div>` +
       `<div class="iter-controls" style="top:${H + 22}px">` +
