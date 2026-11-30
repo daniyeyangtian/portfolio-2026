@@ -501,7 +501,7 @@
   // what moves in the image, then HTML redraws it: pieces of the image itself (sp), numbers (num) and
   // dots; the timelines that move them are IA_PLAY, further down.
   const IA = (() => {
-    const img = n => `../assets/verdure/iteration/ui-${n}-R.png?v=5`;
+    const img = n => `../assets/verdure/iteration/ui-${n}-R.png?v=6`;
     const box = (k, x, y, w, h, css = "") => `<i data-k="${k}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}"></i>`;
     const pt = (x, y, w, h, bg = "#fff") => box("", x, y, w, h, `background:${bg}`);
     const sp = n => (k, x, y, w, h) => `<i data-k="${k}" class="ia-sp" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url(${img(n)});background-position:${-x}px ${-y}px"></i>`;
@@ -566,7 +566,7 @@
               const side = (words, j, z = sl.labels && !j ? ITER.zoomV12 : sl.zoom || ITER.zoom) =>
                 `<div class="iter-half${j ? " iter-dark" : ""}" style="left:${j * half}px;width:${half}px">` +
                   `<div class="iter-ui" style="top:${ITER.uiTop - 326 * k * z + (ITER.zoom - z) * (1070 - 326) * k / 2}px;width:${half}px;height:${ih}px;transform:scale(${z})">` +
-                    `<img src="../assets/verdure/iteration/ui-${n}-${"LR"[j]}.png?v=5" alt="" draggable="false">` +
+                    `<img src="../assets/verdure/iteration/ui-${n}-${"LR"[j]}.png?v=6" alt="" draggable="false">` +
                     (j ? `<div class="ia" data-ia="${n}" style="transform:scale(${k})">${IA[n]}</div>` : "") +
                     (j ? "" : (sl.labels || []).map(([t, x, y]) => `<p class="iter-l" style="left:${x * k}px;top:${y * k}px">${t}</p>`).join("")) +
                   `</div>` +
