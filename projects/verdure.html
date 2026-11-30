@@ -503,7 +503,7 @@
               return `<div class="iter-slide" style="position:absolute;left:${i * W}px;top:0;width:${W}px;height:${H}px">` +
                 `<div class="iter-text" style="left:${48 * k}px;width:316px">` +
                   sl.text.map(([c, t]) => `<p class="iter-${c}">${t}</p>`).join("") + `</div>` +
-                sl.ui.map(([x, y, w, h], j) => `<img class="iter-ui" src="../assets/verdure/iteration/card-${n}-${"LR"[j]}.png?v=3" alt="" draggable="false" style="left:${x * k}px;top:${y * k}px;width:${w * k}px;height:${h * k}px">`).join("") +
+                sl.ui.map(([x, y, w, h], j) => `<img class="iter-ui" src="../assets/verdure/iteration/card-${n}-${"LR"[j]}.png?v=4" alt="" draggable="false" style="left:${x * k}px;top:${y * k}px;width:${w * k}px;height:${h * k}px">`).join("") +
                 (sl.labels || []).map(([t, x, y]) => `<p class="iter-l" style="left:${x * k}px;top:${y * k}px">${t}</p>`).join("") +
                 `</div>`;
             }).join("") +
