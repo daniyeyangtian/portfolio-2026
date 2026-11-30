@@ -97,6 +97,14 @@
   .iter-ui { position: absolute; left: 0; transform-origin: 50% 0; }
   .iter-ui img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
   .iter-l { position: absolute; font: 500 12.9px/normal 'Instrument Sans', sans-serif; color: #757575; }
+  /* the After UI's moving parts (IA below), laid out in the image's own px (1000 × 1150) */
+  .ia { position: absolute; left: 0; top: 0; width: 1000px; height: 1150px; transform-origin: 0 0; pointer-events: none; }
+  .ia > * { position: absolute; display: block; }
+  .ia-sp { background-size: 1000px 1150px; }
+  .ia-num { font: 300 10px/1 'Host Grotesk', sans-serif; color: #1a1b19; white-space: nowrap; font-feature-settings: "tnum" 0; }
+  .ia-dot { box-sizing: border-box; border-radius: 50%; }
+  .ia-tap { width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: rgba(26,27,25,.28);
+            box-shadow: 0 0 0 3px rgba(255,255,255,.75); opacity: 0; z-index: 3; }
   /* Final Screens · flow cards, and the flow they open */
   .fl-box .fl-bg { position: absolute; inset: 0; background: #f4f5f5; }
   .fl-head { position: absolute; width: 760px; }
@@ -489,6 +497,55 @@
       fcs.parentNode.insertBefore(intro, fcs.nextSibling);
     }
   }
+  // The After UI's moving parts, one set per slide, drawn over its image in image px. A patch (pt) hides
+  // what moves in the image, then HTML redraws it: pieces of the image itself (sp), numbers (num) and
+  // dots; the timelines that move them are IA_PLAY, further down.
+  const IA = (() => {
+    const img = n => `../assets/verdure/iteration/ui-${n}-R.png?v=5`;
+    const box = (k, x, y, w, h, css = "") => `<i data-k="${k}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}"></i>`;
+    const pt = (x, y, w, h, bg = "#fff") => box("", x, y, w, h, `background:${bg}`);
+    const sp = n => (k, x, y, w, h) => `<i data-k="${k}" class="ia-sp" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url(${img(n)});background-position:${-x}px ${-y}px"></i>`;
+    // a number: its left edge, the top of its digits, their height (cap height) and the text
+    const num = (k, x, top, cap, t, extra = "") => `<span data-k="${k}" class="ia-num" style="left:${x - cap * .117}px;top:${top - cap * .2}px;font-size:${cap / .7}px;${extra}">${t}</span>`;
+    const dot = (k, x, y, d, css) => box(k, x - d / 2, y - d / 2, d, d, css).replace("<i ", '<i class="ia-dot" ');
+    const tap = `<i class="ia-tap" data-k="tap"></i>`;
+    const SOIL = [[195, 728], [296, 737], [398, 747], [500, 759], [601, 771], [703, 787], [804, 800]];
+    return {
+      // Home: the Up next rows come in, then Harvest is tapped
+      1: pt(352, 826, 298, 149, "#f4f5f5") +
+         [0, 1, 2].map(r => sp(1)("row" + r, 352, 826 + 50 * r, 298, 50)).join("") +
+         box("press", 558, 725, 72, 35, "border-radius:18px;background:rgba(26,27,25,.14);opacity:0") + tap,
+      // Height picker: + steps the target up to 110, then the Standing preset takes it back to 105
+      2: pt(480, 540, 180, 52, "#f3f4f3") + num("val", 488, 548, 31, "105 cm", "letter-spacing:-.01em") +
+         pt(180, 645, 640, 44) +
+         box("", 196, 665, 607, 10, "border-radius:5px;background:#e3e5e5") +
+         box("fill", 424, 665, 218, 10, "background:#6fd197") +
+         dot("", 642, 669.5, 23, "background:#fff;border:3.5px solid #1a1b19") +
+         dot("knob", 424, 669.5, 40, "background:#fff;border:5px solid #6fd197") + tap,
+      // Lowering: the dot runs down the rail from 148 to 105 while Now counts down
+      3: pt(485, 665, 122, 60) + num("val", 491, 672, 45, "121") +
+         pt(390, 639, 24, 89) + box("", 401, 639, 2.5, 89, "background:#e4e5e6") +
+         box("fill", 401, 634, 2.5, 65, "background:#6fd197") +
+         dot("cur", 402, 699.5, 16, "background:#6fd197;border:2.5px solid #fff"),
+      // Soil moisture: the week's line draws in as the reading falls to 18 %, then the tag pops up
+      4: pt(195, 560, 110, 75) + num("val", 202, 566, 62, "18") +
+         pt(186, 720, 562, 93) + pt(748, 776, 68, 37) +
+         `<svg data-k="chart" width="1000" height="1150" viewBox="0 0 1000 1150" style="left:0;top:0;overflow:visible">` +
+           `<line x1="195" y1="761.5" x2="735" y2="761.5" stroke="#d2d4d5" stroke-width="1.6" stroke-dasharray="6 7.5"/>` +
+           `<polyline data-k="line" points="${SOIL.map(p => p.join(",")).join(" ")}" fill="none" stroke="#1a1b19" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>` +
+           SOIL.slice(0, 6).map(([x, y], i) => `<circle data-k="d${i}" cx="${x}" cy="${y}" r="4.6" fill="#1a1b19"/>`).join("") +
+           `<circle data-k="d6" cx="804" cy="800" r="8" fill="#f7e35c" stroke="#1a1b19" stroke-width="2.6"/></svg>` +
+         pt(440, 570, 372, 46) + sp(4)("tag", 446, 575, 359, 37),
+      // Setting your heights: Run test move, then the three heights tick to what the test found
+      5: box("press", 355, 985, 290, 42, "border-radius:21px;background:rgba(26,27,25,.14);opacity:0") +
+         pt(370, 733, 48, 30) + num("std", 373, 739, 17, "105") +
+         pt(462, 733, 34, 30) + num("seat", 465, 739, 17, "72") +
+         pt(555, 733, 48, 30) + num("part", 558, 739, 17, "180") + tap,
+      // Choosing a slot: U2 is tapped, its light and L1's come in under the map, then Use slot U2
+      6: pt(365, 714, 275, 50) + sp(6)("r0", 365, 714, 275, 26) + sp(6)("r1", 365, 740, 275, 24) +
+         box("press", 355, 985, 290, 42, "border-radius:21px;background:rgba(26,27,25,.14);opacity:0") + tap,
+    };
+  })();
   {
     const T = ITER.top - shiftAt(ITER.top), W = ITER.slideW, H = ITER.slideH, n = ITER.slides.length;
     const title = document.createElement("p");
@@ -510,6 +567,7 @@
                 `<div class="iter-half${j ? " iter-dark" : ""}" style="left:${j * half}px;width:${half}px">` +
                   `<div class="iter-ui" style="top:${ITER.uiTop - 326 * k * z + (ITER.zoom - z) * (1070 - 326) * k / 2}px;width:${half}px;height:${ih}px;transform:scale(${z})">` +
                     `<img src="../assets/verdure/iteration/ui-${n}-${"LR"[j]}.png?v=5" alt="" draggable="false">` +
+                    (j ? `<div class="ia" data-ia="${n}" style="transform:scale(${k})">${IA[n]}</div>` : "") +
                     (j ? "" : (sl.labels || []).map(([t, x, y]) => `<p class="iter-l" style="left:${x * k}px;top:${y * k}px">${t}</p>`).join("")) +
                   `</div>` +
                   `<div class="iter-text" style="left:${120 * k}px;top:${64 * k}px;width:${760 * k}px">` +
@@ -775,7 +833,10 @@
     let idx = 0, pos = 0, vel = 0, raf = 0, animating = false;
     const render = () => { track.style.transform = `translate3d(${pos}px,0,0)`; };
     const real = i => ((i % N) + N) % N;
-    const syncDots = () => dots.forEach((d, k) => d.setAttribute("aria-current", k === real(idx)));
+    const syncDots = () => {
+      dots.forEach((d, k) => d.setAttribute("aria-current", k === real(idx)));
+      root.dispatchEvent(new CustomEvent("iter-slide", { detail: real(idx) }));   // the After UI plays (IA_PLAY)
+    };
     const normalize = () => {           // jump from a clone to its real slide, invisibly
       if (idx < 0 || idx >= N) { const shift = (real(idx) - idx) * W; idx = real(idx); pos -= shift; render(); }
     };
@@ -800,10 +861,10 @@
     };
     const go = d => { normalize(); settleTo(idx + d); };
 
-    // autoplay: the next slide every 5 s; any move (arrows, dots, drag, swipe) restarts the count.
+    // autoplay: the next slide every 7 s (time for the After UI to play); any move (arrows, dots, drag, swipe) restarts the count.
     // Paused while the mouse is over the carousel, while dragging, out of view, in a hidden tab,
     // and off entirely with reduced motion.
-    const DWELL = 5000;
+    const DWELL = 7000;
     let auto = 0, hovered = false, seen = false;
     const schedule = () => {
       clearTimeout(auto);
@@ -878,6 +939,126 @@
 
     render(); syncDots();
   });
+</script>
+<script>
+// Iteration: the After UI of the slide that is showing plays (its parts are IA, in the carousel above);
+// it starts when the slide comes in and again every few seconds while it stays. Out of view, on another
+// slide or with reduced motion it rests in its final state (the screen as designed).
+document.querySelectorAll(".iter-carousel").forEach(root => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const slides = [...root.querySelectorAll(".iter-strip > div > .iter-slide")];   // the real ones, not the clones
+  const io = { inView: false, cur: 0 };
+  let run = null;
+  const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const stop = () => {
+    if (!run) return;
+    run.timers.forEach(clearTimeout); cancelAnimationFrame(run.raf); run.anims.forEach(a => a.cancel());
+    run.ia.innerHTML = run.html;   // back to the final state
+    run = null;
+  };
+  const start = i => {
+    stop();
+    const ia = slides[i]?.querySelector(".ia");
+    if (!ia || !io.inView) return;
+    const r = run = { ia, html: ia.innerHTML, timers: [], anims: [], tweens: [], raf: 0 };
+    const q = k => ia.querySelector(`[data-k="${k}"]`);
+    const at = (ms, fn) => r.timers.push(setTimeout(() => run === r && fn(), ms));
+    const anim = (el, kf, delay, duration, easing = "cubic-bezier(.2,.7,.3,1)") =>
+      r.anims.push(el.animate(kf, { delay, duration, easing, fill: "both" }));
+    const loop = now => {
+      r.tweens = r.tweens.filter(tw => {
+        const t = Math.min(1, Math.max(0, (now - tw.t0) / tw.d));
+        if (now >= tw.t0) tw.fn(tw.a + (tw.b - tw.a) * tw.e(t));
+        return t < 1;
+      });
+      if (r.tweens.length) r.raf = requestAnimationFrame(loop);
+    };
+    const tween = (a, b, d, delay, fn, e = easeIO) => {   // a: where it starts once the delay is over
+      r.tweens.push({ a, b, d, fn, e, t0: performance.now() + delay });
+      cancelAnimationFrame(r.raf); r.raf = requestAnimationFrame(loop);
+    };
+    const tap = (x, y, ms, press) => at(ms, () => {
+      const t = q("tap"); t.style.left = x + "px"; t.style.top = y + "px";
+      anim(t, [{ opacity: 0, transform: "scale(1.5)" }, { opacity: 1, transform: "scale(1)", offset: .3 }, { opacity: 1, offset: .6 }, { opacity: 0, transform: "scale(.9)" }], 0, 650, "ease-out");
+      if (press) anim(q(press), [{ opacity: 0 }, { opacity: 1, offset: .35 }, { opacity: 0 }], 80, 420, "ease-out");
+    });
+    const rise = (el, ms, dy = 14) => anim(el, [{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: "none" }], ms, 480);
+    const end = IA_PLAY[ia.dataset.ia]({ q, at, anim, tween, tap, rise, easeOut });
+    at(end + 1800, () => start(i));   // again, while the slide stays
+  };
+  const IA_PLAY = {
+    // Home: the Up next rows come in one by one, then Harvest is tapped
+    1: ({ q, tap, rise }) => {
+      [0, 1, 2].forEach(k => rise(q("row" + k), 250 + 150 * k));
+      tap(594, 742, 1700, "press");
+      return 2600;
+    },
+    // Height picker: + five times (105 → 110), then Standing brings the target back to 105
+    2: ({ q, tween, tap, easeOut }) => {
+      const val = q("val"), knob = q("knob"), fill = q("fill");
+      let v = 105;
+      const set = x => {
+        const px = 196 + (x - 60) * 5.058;
+        knob.style.left = px - 20 + "px"; fill.style.left = px + "px"; fill.style.width = 642 - px + "px";
+        val.textContent = Math.round(x) + " cm";
+      };
+      set(105);
+      [0, 1, 2, 3, 4].forEach(s => { tap(758, 543, 500 + 380 * s); tween(105 + s, 106 + s, 160, 560 + 380 * s, set, easeOut); });
+      tap(276, 870, 2800);
+      tween(110, 105, 520, 2880, set);
+      return 3500;
+    },
+    // Lowering: the dot runs down the rail from Start 148 to Target 105, Now counting with it
+    3: ({ q, tween }) => {
+      const val = q("val"), cur = q("cur"), fill = q("fill");
+      const set = v => {
+        const y = 559 + (180 - v) * 2.3833;
+        cur.style.top = y - 8 + "px"; fill.style.height = y - 634 + "px"; val.textContent = Math.round(v);
+      };
+      set(148);
+      tween(148, 105, 3200, 400, set);
+      return 3700;
+    },
+    // Soil moisture: the line draws in day by day as the reading falls to 18 %, then the warning tag pops up
+    4: ({ q, at, anim }) => {
+      const line = q("line"), L = line.getTotalLength(), val = q("val");
+      const DAYS = [41, 38, 35, 31, 27, 22, 18], D = 2400, T0 = 300;
+      anim(line, [{ strokeDasharray: `${L} ${L}`, strokeDashoffset: L }, { strokeDasharray: `${L} ${L}`, strokeDashoffset: 0 }], T0, D, "linear");
+      [195, 296, 398, 500, 601, 703, 804].forEach((x, k) => {
+        const ms = T0 + D * (x - 195) / 609, dot = q("d" + k);
+        dot.style.transformBox = "fill-box"; dot.style.transformOrigin = "center";
+        anim(dot, [{ opacity: 0, transform: "scale(0)" }, { opacity: 1, transform: "scale(1.3)", offset: .6 }, { opacity: 1, transform: "scale(1)" }], ms - 60, 320, "ease-out");
+        val.textContent = DAYS[0];
+        at(ms, () => { val.textContent = DAYS[k]; });
+      });
+      anim(q("tag"), [{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "scale(1.04)", offset: .65 }, { opacity: 1, transform: "none" }], T0 + D + 250, 420, "ease-out");
+      return T0 + D + 700;
+    },
+    // Setting your heights: Run test move, then Standing, Seated and Partition tick to what the test found
+    5: ({ q, tween, tap }) => {
+      tap(500, 1006, 500, "press");
+      [["std", 98, 105], ["seat", 66, 72], ["part", 172, 180]].forEach(([k, a, b], j) => {
+        const el = q(k);
+        el.textContent = a;
+        tween(a, b, 1100, 1100 + 150 * j, v => { el.textContent = Math.round(v); });
+      });
+      return 2600;
+    },
+    // Choosing a slot: tap U2, its light and L1's come in under the map, then Use slot U2
+    6: ({ q, tap, rise }) => {
+      tap(537, 587, 400);
+      rise(q("r0"), 900, 10); rise(q("r1"), 1150, 10);
+      tap(500, 1006, 2400, "press");
+      return 3100;
+    },
+  };
+  root.addEventListener("iter-slide", e => { io.cur = e.detail; start(io.cur); });
+  new IntersectionObserver(([e]) => {
+    io.inView = e.isIntersecting;
+    if (io.inView) start(io.cur); else stop();
+  }, { threshold: .3 }).observe(root);
+});
 </script>
 <script src="../js/case-insert.js?v=30"></script>
 <script>
