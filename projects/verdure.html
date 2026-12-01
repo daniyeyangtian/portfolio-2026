@@ -438,7 +438,7 @@
     { from: 14640, to: 15160, cut: 524 },  // Final Product: the old lower grid (laid out again in FINAL)
     { from: 15560, to: 17600, cut: 2040 }, // Workflows: the old flows and wireframes, gone (each flow's workflow is in its Final Screens card now)
     { from: 17993, to: 17993, cut: -ITER.height }, // room for the Iteration carousel (ITER), opening the UI part
-    { from: 18930, to: 18930, cut: -868 }, // room for the flow players (FLOWS_UI: their height + 70), above the Final Screens bands
+    { from: 18930, to: 18930, cut: -908 }, // room for the flow players (FLOWS_UI: their height + 70), above the Final Screens bands
     { from: 18930, to: 22673, cut: 3613 }, // where the four static Final Screens bands were (deleted; the flow cards replace them)
   ];
   // the three user flows, exported from the Figma group "Group 3428524" (4044 × 8266)
@@ -477,7 +477,7 @@
   // (screens flows/f<flow>-<screen>.png, from the Figma "verdure ui" page) and its workflow beside it.
   // taps: where each screen is tapped (fractions of the screen) before moving on.
   // comp: the component's export (w × h in Figma units, with 12 of padding) and its screen's width.
-  const FLOWS_UI = { top: 18930, height: 798, flows: [{"title": "Get started", "desc": "Sign up, connect the unit and set your heights once. Verdure maps six slots, so every planter has one code (U1–L2) everywhere in the app.", "taps": [[[0.5, 0.923]], [[0.5, 0.923]], [[0.5, 0.923]], [[0.5, 0.923]]], "line": "Set your heights once. Six slots, mapped.", "comp": {"src": "a1-heights.png", "w": 281, "h": 241, "base": 286, "anim": "heights"}}, {"title": "Everyday Care", "desc": "Colour only ever means state: mint is ready, lemon needs you. Care starts from the slot in the Garden, then shows what the plant needs and why.", "taps": [[[0.386, 0.923]], [[0.5, 0.658]], [[0.5, 0.923]], [[0.5, 0.923]]], "line": "Colour means state: mint is ready, lemon needs you.", "comp": {"src": "a2-unit.png", "w": 231, "h": 133, "base": 230, "anim": "unit"}}, {"title": "Harvest", "desc": "The furniture comes to you. Check the height, lower the frame to your shoulder, harvest, and raise it back. Movement always shows progress and a Stop.", "taps": [[[0.5, 0.923]], [[0.11, 0.618], [0.5, 0.923]], [], [[0.5, 0.923]]], "line": "The frame comes down to you, with progress and a Stop.", "comp": {"src": "a3-lowering.png", "w": 281, "h": 313, "base": 286, "anim": "lowering"}}, {"title": "Grow more", "desc": "Recommendations are matched to the unit’s light, the slot is chosen on the map, and the pod is recognised the moment it clicks in.", "taps": [[[0.5, 0.481]], [[0.5, 0.923]], [[0.5, 0.923]], []], "line": "Plants matched to the unit's light; the slot chosen on the map.", "comp": {"src": "a4-slot.png", "w": 281, "h": 246, "base": 286, "anim": "slot"}}] };
+  const FLOWS_UI = { top: 18930, height: 838, flows: [{"title": "Get started", "desc": "Sign up, connect the unit and set your heights once. Verdure maps six slots, so every planter has one code (U1–L2) everywhere in the app.", "taps": [[[0.5, 0.923]], [[0.5, 0.923]], [[0.5, 0.923]], [[0.5, 0.923]]], "line": "Set your heights once. Six slots, mapped.", "comp": {"src": "a1-heights.png", "w": 281, "h": 241, "base": 286, "anim": "heights"}}, {"title": "Everyday Care", "desc": "Colour only ever means state: mint is ready, lemon needs you. Care starts from the slot in the Garden, then shows what the plant needs and why.", "taps": [[[0.386, 0.923]], [[0.5, 0.658]], [[0.5, 0.923]], [[0.5, 0.923]]], "line": "Colour means state: mint is ready, lemon needs you.", "comp": {"src": "a2-unit.png", "w": 231, "h": 133, "base": 230, "anim": "unit"}}, {"title": "Harvest", "desc": "The furniture comes to you. Check the height, lower the frame to your shoulder, harvest, and raise it back. Movement always shows progress and a Stop.", "taps": [[[0.5, 0.923]], [[0.11, 0.618], [0.5, 0.923]], [], [[0.5, 0.923]]], "line": "The frame comes down to you, with progress and a Stop.", "comp": {"src": "a3-lowering.png", "w": 281, "h": 313, "base": 286, "anim": "lowering"}}, {"title": "Grow more", "desc": "Recommendations are matched to the unit’s light, the slot is chosen on the map, and the pod is recognised the moment it clicks in.", "taps": [[[0.5, 0.481]], [[0.5, 0.923]], [[0.5, 0.923]], []], "line": "Plants matched to the unit's light; the slot chosen on the map.", "comp": {"src": "a4-slot.png", "w": 281, "h": 246, "base": 286, "anim": "slot"}}] };
   const TOTAL = CUTS.reduce((s, c) => s + c.cut, 0);
   const shiftAt = y => CUTS.reduce((s, c) => y >= c.to ? s + c.cut : s, 0);
   const frame = document.getElementById("frame");
@@ -622,7 +622,7 @@
   }
   {
     const T = FLOWS_UI.top - shiftAt(FLOWS_UI.top - .5) + moveAt(FLOWS_UI.top), H = FLOWS_UI.height;
-    const FL = FLOWS_UI.flows, TOP = 148;
+    const FL = FLOWS_UI.flows, TOP = 188;   // TOP: the open flow's phone and workflow, ~60 px under the flow's text
     // closed: four cards
     const CW = 230, CG = 24, cx0 = (1220 - (4 * CW + 3 * CG)) / 2,   /* 3 grid columns each: 114 → 1106 */ CTOP = 180, CH = 410, D = 228;   // D: a screen's width on the card
     // open: the playing phone (BIG) and, beside it, the flow's workflow (WFW wide)
