@@ -150,6 +150,7 @@
   .fl-wf svg { position: absolute; left: 0; top: 0; overflow: visible; }
   .fl-wf .n { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center;
               font: 400 11px/1.25 'Instrument Sans', sans-serif; color: #1a1b19; padding: 0 6px; }
+  .fl-wf .n-c, .fl-wf .n-g { padding: 0 3px; }   /* circles: room for long words (Recommended, Monitoring) */
   .fl-wf .n-c { border-radius: 50%; border: 1px solid #9a9b9b; background: #fff; }
   .fl-wf .n-g { border-radius: 50%; border: 1.2px solid #6fd197; background: #eef9f2; color: #23824d; }
   .fl-wf .n-b { border: 1px solid #6e7172; background: #fff; }
@@ -641,13 +642,13 @@
       { r1: [["b", "Verdure monitoring"], ["g", "Kale is ready", "Day 34, outer leaves"], ["b", "M1 above your shoulder"], ["d", "Bring it down?"], ["b", "Safety check", "Area clear, table folded", "Yes"]],
         r2: [["b", "Linear motor starts", "FlexiSpot linear drive"], ["b", "Lowering in progress"], ["g", "At your shoulder"], ["b", "Harvest, log it"], ["g", "Raised back · monitoring"]],
         out1: [[3, "Later", "Remind me at 19:30 ↩"]], out2: [[1, "Stop", "Stop · adjust height"]] },
-      { r1: [["c", "Explore"], ["c", "Growing goal", "What would you like to grow?"], ["g", "Recommended plants", "Matched to light and free slots"], ["c", "Pick a plant"], ["g", "Why it fits", "Light, moisture, harvest"]],
+      { r1: [["c", "Explore"], ["c", "Growing goal", "What would you like to grow?"], ["g", "Suggested plants", "Matched to light and free slots"], ["c", "Pick a plant"], ["g", "Why it fits", "Light, moisture, harvest"]],
         r2: [["d", "Compatible?"], ["c", "Choose a slot", "", "Yes"], ["d", "Slot free?"], ["b", "Click the pod in", "Verdure recognises it", "Yes"], ["g", "Start growing"]],
         out1: [], out2: [[0, "No", "Other plants ↩"], [2, "No", "Choose another slot ↩"]] },
     ];
     const wfHTML = (w, f) => {
       const COL = 108, STEP = (WFW - COL) / 4, Y1 = 167, Y2 = 357, OUT = 96;   // row centres (the diagram centred on the phone); a way out sits OUT under its decision
-      const size = t => t === "c" || t === "g" ? [72, 72] : t === "d" ? [COL, 28] : [COL, 40];
+      const size = t => t === "c" || t === "g" ? [78, 78] : t === "d" ? [COL, 28] : [COL, 40];
       const cx = i => COL / 2 + i * STEP;
       let nodes = "", lines = "";
       const arrow = (d, dashed = true) => `<path d="${d}" fill="none" stroke="#a9abab" stroke-width="1.2"${dashed ? ' stroke-dasharray="3 3"' : ""} marker-end="url(#fl-ah${f})"/>`;
