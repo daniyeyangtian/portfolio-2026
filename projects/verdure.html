@@ -172,6 +172,10 @@
           display: grid; place-items: center; color: #2e2e2e; transition: background .2s; }
   .fl-x:hover { background: #f0f0f0; }
   .fl-tab:focus-visible, .fl-x:focus-visible { outline: 2px solid #2e2e2e; outline-offset: 2px; }
+  /* scrolled past the flow's title: the tabs stay at the top of the window, over the flow */
+  .fl-nav { will-change: translate; }
+  .fl-nav.is-stuck .fl-tabs, .fl-nav.is-stuck .fl-x { box-shadow: 0 6px 18px rgba(0,0,0,.1); }
+  .fl-nav.is-stuck .fl-tabs { background: rgba(230,231,231,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .flexi-link { text-decoration: underline; text-underline-offset: 3px; pointer-events: auto; }
   /* app screens: slot codes as small grey tags (M1, M2…) in front of a line of text */
   .vtag { display: inline-block; margin-right: 2.9px; padding: 1.1px 3.8px; border-radius: 3.8px; background: #e8ebeb;
@@ -858,6 +862,7 @@
       phoneEls.forEach((ph, i) => ph.classList.toggle("is-on", i === f));
       wfEls.forEach((w, i) => w.classList.toggle("is-on", i === f));
       tabEls.forEach((t, i) => t.setAttribute("aria-selected", i === f));
+      requestAnimationFrame(() => stick());   // (stick is defined below; show only runs on clicks)
       if (f >= 0) {
         title.textContent = FL[f].title; desc.textContent = FL[f].desc;
         players[f].start();
@@ -874,6 +879,19 @@
     };
     cardEls.forEach((c, f) => c.addEventListener("click", () => { show(f); reveal(); }));
     tabEls.forEach((t, f) => t.addEventListener("click", () => show(f === open ? -1 : f)));
+    // the tabs follow the window down the open flow: once the block's top has scrolled above the window,
+    // they sit 16 px under the window's top, until the block's end
+    const nav = box.querySelector(".fl-nav"), NAV_TOP = 42, NAV_H = 36;
+    let navRaf = 0;
+    const stick = () => {
+      navRaf = 0;
+      const k = box.getBoundingClientRect().width / 1555, r = box.getBoundingClientRect();
+      const dy = open < 0 ? 0 : Math.min(Math.max(0, -r.top / k + 16 - NAV_TOP), H - NAV_TOP - NAV_H - 24);
+      nav.style.translate = `0 ${dy}px`;
+      nav.classList.toggle("is-stuck", dy > 0);
+    };
+    addEventListener("scroll", () => { navRaf ||= requestAnimationFrame(stick); }, { passive: true });
+    addEventListener("resize", stick);
     box.querySelector(".fl-x").addEventListener("click", () => show(-1));
     box.addEventListener("keydown", e => { if (e.key === "Escape") { show(-1); document.activeElement.blur(); } });
   }
