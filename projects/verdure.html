@@ -133,10 +133,10 @@
   .fl-card:hover .fl-card-more { color: #1a1a1a; }
   .fl-card:hover .fl-card-more span { transform: translateX(3px); }
   .fl-box.is-open .fl-card { opacity: 0; pointer-events: none; }
-  .fl-phone { position: absolute; width: 240px; height: 521px; z-index: 2; opacity: 0; transform: scale(.94); pointer-events: none;
+  .fl-phone { position: absolute; width: 276px; height: 599px; z-index: 2; opacity: 0; transform: scale(.94); pointer-events: none;
               transition: opacity .35s, transform .5s cubic-bezier(.3,.7,.2,1); }
   .fl-phone.is-on { opacity: 1; transform: none; }
-  .fl-screen { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; background: #f4f5f5;
+  .fl-screen { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; background: #f4f5f5;
                box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 18px 40px rgba(0,0,0,.12); }
   .fl-screen img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
   .fl-tap { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: rgba(26,27,25,.28);
@@ -149,13 +149,13 @@
   .fl-wf.is-on { opacity: 1; transform: none; transition-delay: .08s; }
   .fl-wf svg { position: absolute; left: 0; top: 0; overflow: visible; }
   .fl-wf .n { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center;
-              font: 400 12px/1.3 'Instrument Sans', sans-serif; color: #1a1b19; padding: 0 8px; }
+              font: 400 11px/1.25 'Instrument Sans', sans-serif; color: #1a1b19; padding: 0 6px; }
   .fl-wf .n-c { border-radius: 50%; border: 1px solid #9a9b9b; background: #fff; }
   .fl-wf .n-g { border-radius: 50%; border: 1.2px solid #6fd197; background: #eef9f2; color: #23824d; }
   .fl-wf .n-b { border: 1px solid #6e7172; background: #fff; }
-  .fl-wf .n-d { border-radius: 15px; border: 1px solid #8f9191; background: #e6e7e7; }
-  .fl-wf .n-o { border-radius: 15px; border: 1px solid #b9bbbb; color: #7a7c7c; }
-  .fl-wf .note, .fl-wf .lab { position: absolute; font: 400 10.5px/1.3 'Instrument Sans', sans-serif; color: #8a8c8c; text-align: center; }
+  .fl-wf .n-d { border-radius: 14px; border: 1px solid #8f9191; background: #e6e7e7; }
+  .fl-wf .n-o { border-radius: 14px; border: 1px solid #b9bbbb; color: #7a7c7c; }
+  .fl-wf .note, .fl-wf .lab { position: absolute; font: 400 10px/1.3 'Instrument Sans', sans-serif; color: #8a8c8c; text-align: center; }
   .fl-wf .lab { white-space: nowrap; }
   .fl-close { position: absolute; right: 114px; top: 52px; display: none; padding: 0; border: 0; background: none; cursor: pointer;
               font: 500 13px/normal 'Instrument Sans', sans-serif; color: #737373; }
@@ -437,7 +437,7 @@
     { from: 14640, to: 15160, cut: 524 },  // Final Product: the old lower grid (laid out again in FINAL)
     { from: 15560, to: 17600, cut: 2040 }, // Workflows: the old flows and wireframes, gone (each flow's workflow is in its Final Screens card now)
     { from: 17993, to: 17993, cut: -ITER.height }, // room for the Iteration carousel (ITER), opening the UI part
-    { from: 18930, to: 18930, cut: -790 }, // room for the flow players (FLOWS_UI), above the Final Screens bands
+    { from: 18930, to: 18930, cut: -868 }, // room for the flow players (FLOWS_UI: their height + 70), above the Final Screens bands
     { from: 18930, to: 22673, cut: 3613 }, // where the four static Final Screens bands were (deleted; the flow cards replace them)
   ];
   // the three user flows, exported from the Figma group "Group 3428524" (4044 × 8266)
@@ -476,7 +476,7 @@
   // (screens flows/f<flow>-<screen>.png, from the Figma "verdure ui" page) and its workflow beside it.
   // taps: where each screen is tapped (fractions of the screen) before moving on.
   // comp: the component's export (w × h in Figma units, with 12 of padding) and its screen's width.
-  const FLOWS_UI = { top: 18930, height: 720, flows: [{"title": "Get started", "desc": "Sign up, connect the unit and set your heights once. Verdure maps six slots, so every planter has one code (U1–L2) everywhere in the app.", "taps": [[[0.5, 0.923]], [[0.5, 0.923]], [[0.5, 0.923]], [[0.5, 0.923]]], "line": "Set your heights once. Six slots, mapped.", "comp": {"src": "a1-heights.png", "w": 281, "h": 241, "base": 286, "anim": "heights"}}, {"title": "Everyday Care", "desc": "Colour only ever means state: mint is ready, lemon needs you. Care starts from the slot in the Garden, then shows what the plant needs and why.", "taps": [[[0.386, 0.923]], [[0.5, 0.658]], [[0.5, 0.923]], [[0.5, 0.923]]], "line": "Colour means state: mint is ready, lemon needs you.", "comp": {"src": "a2-unit.png", "w": 231, "h": 133, "base": 230, "anim": "unit"}}, {"title": "Harvest", "desc": "The furniture comes to you. Check the height, lower the frame to your shoulder, harvest, and raise it back. Movement always shows progress and a Stop.", "taps": [[[0.5, 0.923]], [[0.11, 0.618], [0.5, 0.923]], [], [[0.5, 0.923]]], "line": "The frame comes down to you, with progress and a Stop.", "comp": {"src": "a3-lowering.png", "w": 281, "h": 313, "base": 286, "anim": "lowering"}}, {"title": "Grow more", "desc": "Recommendations are matched to the unit’s light, the slot is chosen on the map, and the pod is recognised the moment it clicks in.", "taps": [[[0.5, 0.481]], [[0.5, 0.923]], [[0.5, 0.923]], []], "line": "Plants matched to the unit's light; the slot chosen on the map.", "comp": {"src": "a4-slot.png", "w": 281, "h": 246, "base": 286, "anim": "slot"}}] };
+  const FLOWS_UI = { top: 18930, height: 798, flows: [{"title": "Get started", "desc": "Sign up, connect the unit and set your heights once. Verdure maps six slots, so every planter has one code (U1–L2) everywhere in the app.", "taps": [[[0.5, 0.923]], [[0.5, 0.923]], [[0.5, 0.923]], [[0.5, 0.923]]], "line": "Set your heights once. Six slots, mapped.", "comp": {"src": "a1-heights.png", "w": 281, "h": 241, "base": 286, "anim": "heights"}}, {"title": "Everyday Care", "desc": "Colour only ever means state: mint is ready, lemon needs you. Care starts from the slot in the Garden, then shows what the plant needs and why.", "taps": [[[0.386, 0.923]], [[0.5, 0.658]], [[0.5, 0.923]], [[0.5, 0.923]]], "line": "Colour means state: mint is ready, lemon needs you.", "comp": {"src": "a2-unit.png", "w": 231, "h": 133, "base": 230, "anim": "unit"}}, {"title": "Harvest", "desc": "The furniture comes to you. Check the height, lower the frame to your shoulder, harvest, and raise it back. Movement always shows progress and a Stop.", "taps": [[[0.5, 0.923]], [[0.11, 0.618], [0.5, 0.923]], [], [[0.5, 0.923]]], "line": "The frame comes down to you, with progress and a Stop.", "comp": {"src": "a3-lowering.png", "w": 281, "h": 313, "base": 286, "anim": "lowering"}}, {"title": "Grow more", "desc": "Recommendations are matched to the unit’s light, the slot is chosen on the map, and the pod is recognised the moment it clicks in.", "taps": [[[0.5, 0.481]], [[0.5, 0.923]], [[0.5, 0.923]], []], "line": "Plants matched to the unit's light; the slot chosen on the map.", "comp": {"src": "a4-slot.png", "w": 281, "h": 246, "base": 286, "anim": "slot"}}] };
   const TOTAL = CUTS.reduce((s, c) => s + c.cut, 0);
   const shiftAt = y => CUTS.reduce((s, c) => y >= c.to ? s + c.cut : s, 0);
   const frame = document.getElementById("frame");
@@ -625,7 +625,7 @@
     // closed: four cards
     const CW = 230, CG = 24, cx0 = (1220 - (4 * CW + 3 * CG)) / 2,   /* 3 grid columns each: 114 → 1106 */ CTOP = 180, CH = 410, D = 228;   // D: a screen's width on the card
     // open: the playing phone (BIG) and, beside it, the flow's workflow (WFW wide)
-    const BIG = 240, BIGH = 521, GAP = 40, WFW = 780;
+    const BIG = 276, BIGH = 599, GAP = 40, WFW = 744;   // the phone 1.15 × its first size
     const xBig = (1220 - (BIG + GAP + WFW)) / 2, xWf = xBig + BIG + GAP;
     // Each flow's workflow, from the Flow A–C diagrams (Everyday Care: A, Grow more: B, Harvest: C;
     // Get started, which has no diagram, from its own screens), laid out left to right in two rows.
@@ -646,8 +646,8 @@
         out1: [], out2: [[0, "No", "Other plants ↩"], [2, "No", "Choose another slot ↩"]] },
     ];
     const wfHTML = (w, f) => {
-      const COL = 124, STEP = (WFW - COL) / 4, Y1 = 116, Y2 = 346, OUT = 112;   // row centres (the diagram centred on the phone); a way out sits OUT under its decision
-      const size = t => t === "c" || t === "g" ? [84, 84] : t === "d" ? [COL, 32] : [COL, 46];
+      const COL = 108, STEP = (WFW - COL) / 4, Y1 = 167, Y2 = 357, OUT = 96;   // row centres (the diagram centred on the phone); a way out sits OUT under its decision
+      const size = t => t === "c" || t === "g" ? [72, 72] : t === "d" ? [COL, 28] : [COL, 40];
       const cx = i => COL / 2 + i * STEP;
       let nodes = "", lines = "";
       const arrow = (d, dashed = true) => `<path d="${d}" fill="none" stroke="#a9abab" stroke-width="1.2"${dashed ? ' stroke-dasharray="3 3"' : ""} marker-end="url(#fl-ah${f})"/>`;
@@ -655,7 +655,7 @@
       const row = (r, cy) => r.forEach(([t, text, note, lab], i) => {
         const [w2, h2] = size(t), x = cx(i) - w2 / 2, y = cy - h2 / 2;
         nodes += `<span class="n n-${t}" style="left:${x}px;top:${y}px;width:${w2}px;height:${h2}px">${text}</span>`;
-        if (note) nodes += `<span class="note" style="left:${cx(i) - 75}px;top:${cy + h2 / 2 + 5}px;width:150px">${note}</span>`;
+        if (note) nodes += `<span class="note" style="left:${cx(i) - 65}px;top:${cy + h2 / 2 + 4}px;width:130px">${note}</span>`;
         if (i) {
           const [pw] = size(r[i - 1][0]), x0 = cx(i - 1) + pw / 2 + 3, x1 = x - 3;
           lines += arrow(`M${x0} ${cy}H${x1}`);
@@ -664,13 +664,13 @@
       });
       row(w.r1, Y1); row(w.r2, Y2);
       // the first row runs on into the second: down from its last step, back to the left, down again
-      const [lw, lh] = size(w.r1[4][0]), [fw, fh] = size(w.r2[0][0]), yMid = (Y1 + Y2) / 2 + 40;
-      lines += arrow(`M${cx(4)} ${Y1 + lh / 2 + (w.r1[4][2] ? 34 : 3)}V${yMid}H${cx(0)}V${Y2 - fh / 2 - 3}`);
+      const [lw, lh] = size(w.r1[4][0]), [fw, fh] = size(w.r2[0][0]), yMid = (Y1 + Y2) / 2 + 30;
+      lines += arrow(`M${cx(4)} ${Y1 + lh / 2 + (w.r1[4][2] ? 30 : 3)}V${yMid}H${cx(0)}V${Y2 - fh / 2 - 3}`);
       const outs = (list, row, cy) => list.forEach(([i, lab, text]) => {
-        const [, h2] = size(row[i][0]), y0 = cy + h2 / 2 + 3, y1 = cy + OUT - 15;
+        const [, h2] = size(row[i][0]), y0 = cy + h2 / 2 + 3, y1 = cy + OUT - 14;
         lines += arrow(`M${cx(i)} ${y0}V${y1 - 3}`);
         nodes += label(cx(i) + 7, (y0 + y1) / 2, lab, "left");
-        nodes += `<span class="n n-o" style="left:${cx(i) - 76}px;top:${y1}px;width:152px;height:30px">${text}</span>`;
+        nodes += `<span class="n n-o" style="left:${cx(i) - 70}px;top:${y1}px;width:140px;height:28px">${text}</span>`;
       });
       outs(w.out1, w.r1, Y1); outs(w.out2, w.r2, Y2);
       return `<div class="fl-wf" data-f="${f}" style="left:${xWf}px;top:${TOP}px;width:${WFW}px;height:${BIGH}px" aria-hidden="true">` +
