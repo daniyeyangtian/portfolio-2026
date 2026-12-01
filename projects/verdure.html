@@ -626,8 +626,8 @@
     // closed: four cards
     const CW = 230, CG = 24, cx0 = (1220 - (4 * CW + 3 * CG)) / 2,   /* 3 grid columns each: 114 → 1106 */ CTOP = 180, CH = 410, D = 228;   // D: a screen's width on the card
     // open: the playing phone (BIG) and, beside it, the flow's workflow (WFW wide)
-    const BIG = 276, BIGH = 599, GAP = 40, WFW = 744;   // the phone 1.15 × its first size
-    const xBig = (1220 - (BIG + GAP + WFW)) / 2, xWf = xBig + BIG + GAP;
+    const BIG = 276, BIGH = 599, GAP = 40, WFW = 676;   // the workflow ends on the right margin (1106)   // the phone 1.15 × its first size
+    const xBig = 114, xWf = xBig + BIG + GAP;   // the phone on the titles' left margin (x 114)
     // Each flow's workflow, from the Flow A–C diagrams (Everyday Care: A, Grow more: B, Harvest: C;
     // Get started, which has no diagram, from its own screens), laid out left to right in two rows.
     // Node: [type, text, note?, label on the arrow into it?]; types c step, g key moment, b system,
