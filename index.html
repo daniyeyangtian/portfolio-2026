@@ -265,7 +265,7 @@
      into the vinyl, a progress ring round it, a tone arm, a knob, play and skip buttons (the title
      sits under the deck). While a record is on screen its app plays: the arm sits on the record
      (it doesn't spin), the ring fills, play shows pause. Hover lifts the deck and plays a chime. Under the deck: the one-line description and keywords. */
-  .players { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; list-style: none; padding: 0; }
+  .players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; list-style: none; padding: 0; }   /* 2 × 2 */
   .player { --accent: #6E6879; display: flex; flex-direction: column; color: var(--ink); }
   a.player:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 28px; }
   /* a flat anodised plate, like a piece of lab gear: thin rings, a tick scale, small lowercase labels */
@@ -339,7 +339,6 @@
   /* tags side by side with space between them, no dots; each tag stays on one line */
   .track-sub > span, .player-tags > span { white-space: nowrap; }
   .player-tags { display: flex; flex-wrap: wrap; column-gap: 1.4em; margin-top: 10px; font: 500 11px/1.4 'Instrument Sans', sans-serif; color: var(--ink-faint); }
-  @media (max-width: 960px) { .players { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) {
     .players { grid-template-columns: 1fr; }
     .featured { padding-top: 48px; }
