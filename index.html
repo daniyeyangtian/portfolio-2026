@@ -334,7 +334,9 @@
   .player.is-soon .deck-tt { filter: saturate(.7); }
   .player-text { display: block; padding: 16px 6px 0; }
   .player-title { display: flex; align-items: baseline; gap: 10px; font: 500 20px/1.2 'Instrument Sans', sans-serif; }
-  .player-no { font-size: 13px; font-weight: 500; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .player-no { font-size: 13px; font-weight: 500; color: var(--ink-faint); font-variant-numeric: tabular-nums; flex: none; width: 18px; }
+  /* the line and the tags start where the title's words do, after the number (18 + 10 px) */
+  .player-artist, .player-tags { margin-left: 28px; }
   .player-artist { display: block; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--ink-muted); }
   /* tags side by side with space between them, no dots; each tag stays on one line */
   .track-sub > span, .player-tags > span { white-space: nowrap; }
