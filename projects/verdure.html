@@ -393,10 +393,18 @@
   // Each slide is split in two: before on #f5f5f5, after on #1c1c1c. The words sit at the top of each
   // half as HTML (titles 22 px, notes 15 px; text from the Figma cards "UI Iteration draft · 1–6"),
   // and the UI under them is an image (iteration/ui-N-L/R.png, 1000 × 1150, the same background
-  // colour as its half) shown at 1.452 × the half's width (V1 + V2 at 1.1, wider would cut them off; the widget slides, 2 and 4, at 1.069 (their own zoom); smaller ones sit centred in the same space). Labels are in image px.
-  // uiTop: where the topmost thing in the images (the V1 / V2 labels, image y 326) shows on the slide
-  const ITER = { top: 15484, slideW: 1180, k: 0.59, zoom: 1.452, zoomV12: 1.1, uiTop: 220, slides: [{"b": ["Before · V1 and V2", "We did some explorations in terms of the UI styles. V1 and V2 have strong personality, but when we presented the ideas to Flexispot, they appreciated the work but felt like it did not represent their brand exactly.", "Click here to see what we’ve learned from their branding."], "a": ["After · V3", "V3 speaks more closely to FlexiSpot's language and branding. It’s simpler, and can fit in without establishing a new style."], "labels": [["V1", 116.5, 326], ["V2", 537.2, 326]]}, {"b": ["Before", "This block lets people set their desired height. The previous version asked them to drag a dot to adjust the height, but in testing we found people often couldn't land the dot on the mark they wanted."], "a": ["After", "After finding this in testing, we replaced dragging with + and − buttons, which make it easier to reach the exact height people want. We also turned the presets below (Standing, Seated, Custom) into one-tap options, so people can decide quickly."], "zoom": 1.069}, {"b": ["Before", "This screen shows the frame while it changes height. The original used a horizontal indicator. It is meant to let people monitor the height even when they are not in the same room as Verdure, but in testing we found it carried too much information."], "a": ["After", "After testing, we cut the information down a lot and turned it into one large vertical scale. It is more intuitive and easier to check against the real frame."]}, {"b": ["Before", "This component shows how a plant's soil moisture has been changing. The earlier version was made of plain numbers, but we found that wasn't intuitive enough for people."], "a": ["After", "We changed it into a line chart, with today's soil moisture and a yellow tag as the warning."], "zoom": 1.069}, {"b": ["Before", "This screen is where people set their heights at the start, based on their own body. At first we planned to simply put input fields here, but that meant too much repetitive work."], "a": ["After", "In the revised version we kept only the three most important inputs. The three values below are adjusted after a test run to match each person's real setup."]}, {"b": ["Before", "This screen is where people choose the slot for a new plant. The first version simply told them which slots were free, but not what the other options were or why this one was recommended."], "a": ["After", "We added why this slot is the best choice, shown through simple tags. That way people can trust our system more when they choose a slot."]}] };
-  ITER.slideH = Math.round(ITER.uiTop + (1070 - 326) * ITER.k * ITER.zoom + 40);   // image y 1070: the lowest UI (the phones' bottom)
+  // colour as its half) shown at 1.452 × the half's width (V1 + V2 at 1.1, wider would cut them off; the
+  // widget slides, 2 and 4, at 1.069, their own zoom). Labels are in image px.
+  // Each UI starts `gap` under the longer of its slide's two texts: ui is where the UI really is in each
+  // image ([top, bottom] in image px, before / after), tb where the text ends (as laid out with the page's
+  // fonts; measured again once they have loaded, IA_GAP below)
+  const ITER = { top: 15484, slideW: 1180, k: 0.59, zoom: 1.452, zoomV12: 1.1, gap: 44, tb: [178, 148, 148, 130, 130, 130],
+    ui: [[[326, 1089], [345, 1070]], [[396, 1016], [449, 928]], [[345, 1070], [345, 1070]], [[465, 915], [466, 914]], [[345, 1070], [345, 1070]], [[345, 1070], [345, 1070]]],
+    slides: [{"b": ["Before · V1 and V2", "We did some explorations in terms of the UI styles. V1 and V2 have strong personality, but when we presented the ideas to Flexispot, they appreciated the work but felt like it did not represent their brand exactly.", "Click here to see what we’ve learned from their branding."], "a": ["After · V3", "V3 speaks more closely to FlexiSpot's language and branding. It’s simpler, and can fit in without establishing a new style."], "labels": [["V1", 116.5, 326], ["V2", 537.2, 326]]}, {"b": ["Before", "This block lets people set their desired height. The previous version asked them to drag a dot to adjust the height, but in testing we found people often couldn't land the dot on the mark they wanted."], "a": ["After", "After finding this in testing, we replaced dragging with + and − buttons, which make it easier to reach the exact height people want. We also turned the presets below (Standing, Seated, Custom) into one-tap options, so people can decide quickly."], "zoom": 1.069}, {"b": ["Before", "This screen shows the frame while it changes height. The original used a horizontal indicator. It is meant to let people monitor the height even when they are not in the same room as Verdure, but in testing we found it carried too much information."], "a": ["After", "After testing, we cut the information down a lot and turned it into one large vertical scale. It is more intuitive and easier to check against the real frame."]}, {"b": ["Before", "This component shows how a plant's soil moisture has been changing. The earlier version was made of plain numbers, but we found that wasn't intuitive enough for people."], "a": ["After", "We changed it into a line chart, with today's soil moisture and a yellow tag as the warning."], "zoom": 1.069}, {"b": ["Before", "This screen is where people set their heights at the start, based on their own body. At first we planned to simply put input fields here, but that meant too much repetitive work."], "a": ["After", "In the revised version we kept only the three most important inputs. The three values below are adjusted after a test run to match each person's real setup."]}, {"b": ["Before", "This screen is where people choose the slot for a new plant. The first version simply told them which slots were free, but not what the other options were or why this one was recommended."], "a": ["After", "We added why this slot is the best choice, shown through simple tags. That way people can trust our system more when they choose a slot."]}] };
+  ITER.z = (i, j) => ITER.slides[i].labels && !j ? ITER.zoomV12 : ITER.slides[i].zoom || ITER.zoom;
+  ITER.uiY = (i, j, tb = ITER.tb[i]) => tb + ITER.gap - ITER.ui[i][j][0] * ITER.k * ITER.z(i, j);   // the image's top on the slide
+  ITER.slideH = Math.round(Math.max(...ITER.slides.map((_, i) => Math.max(...[0, 1].map(j =>
+    ITER.tb[i] + ITER.gap + (ITER.ui[i][j][1] - ITER.ui[i][j][0]) * ITER.k * ITER.z(i, j))))) + 40);
   ITER.height = ITER.slideH + 452.5;   // title, gap, controls and the space under them, as before
   const CUTS = [
     { from: 2290, to: 4434, cut: 1286 },   // survey chart and interviews: laid out again below
@@ -563,9 +571,9 @@
           `<div class="iter-strip" style="position:absolute;inset:0"><div style="position:relative;width:100%;height:100%">` +
             ITER.slides.map((sl, i) => {
               const k = ITER.k, n = i + 1, half = W / 2, ih = 1150 * k;
-              const side = (words, j, z = sl.labels && !j ? ITER.zoomV12 : sl.zoom || ITER.zoom) =>
+              const side = (words, j, z = ITER.z(i, j)) =>
                 `<div class="iter-half${j ? " iter-dark" : ""}" style="left:${j * half}px;width:${half}px">` +
-                  `<div class="iter-ui" style="top:${ITER.uiTop - 326 * k * z + (ITER.zoom - z) * (1070 - 326) * k / 2}px;width:${half}px;height:${ih}px;transform:scale(${z})">` +
+                  `<div class="iter-ui" data-i="${i}" data-j="${j}" style="top:${ITER.uiY(i, j)}px;width:${half}px;height:${ih}px;transform:scale(${z})">` +
                     `<img src="../assets/verdure/iteration/ui-${n}-${"LR"[j]}.png?v=6" alt="" draggable="false">` +
                     (j ? `<div class="ia" data-ia="${n}" style="transform:scale(${k})">${IA[n]}</div>` : "") +
                     (j ? "" : (sl.labels || []).map(([t, x, y]) => `<p class="iter-l" style="left:${x * k}px;top:${y * k}px">${t}</p>`).join("")) +
@@ -581,7 +589,14 @@
         `<button type="button" class="iter-arrow" aria-label="Previous">${arrow("M10 3 5 8l5 5")}</button>` +
         `<div class="iter-dots">${ITER.slides.map((_, i) => `<button type="button" class="iter-dot" aria-label="Slide ${i + 1} of ${n}"></button>`).join("")}</div>` +
         `<button type="button" class="iter-arrow" aria-label="Next">${arrow("m6 3 5 5-5 5")}</button></div>`;
-    root.appendChild(box);
+    root.appendChild(box);    // IA_GAP: once the fonts are in, each UI sits `gap` under its slide's longer text as it really wraps
+    // (the clones the carousel makes included)
+    const fit = () => box.querySelectorAll(".iter-slide").forEach(sl => {
+      const tb = Math.max(...[...sl.querySelectorAll(".iter-text")].map(t => t.offsetTop + t.offsetHeight));
+      if (tb > 0) sl.querySelectorAll(".iter-ui").forEach(u => { u.style.top = ITER.uiY(+u.dataset.i, +u.dataset.j, tb) + "px"; });
+    });
+    document.fonts?.ready.then(fit);
+    addEventListener("load", fit);
   }
   {
     const T = FLOWS_UI.top - shiftAt(FLOWS_UI.top - .5) + moveAt(FLOWS_UI.top), H = FLOWS_UI.height;
