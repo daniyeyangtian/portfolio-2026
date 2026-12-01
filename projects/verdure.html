@@ -1454,6 +1454,37 @@ document.querySelectorAll(".iter-carousel").forEach(root => {
   })();
 </script>
 <script>
+  // Final Product's two renders, shown earlier: under the research's last line ("Want to meet the
+  // person we designed for?"), before Final Concept System, at the size they had in Final Product
+  // (each 612.65 × 432.85, the row 1234.51 wide from x −11.79, 9.2 apart). Final Product keeps its
+  // four details; its row closes up.
+  (() => {
+    const frame = document.getElementById("frame");
+    const z = () => frame.getBoundingClientRect().width / 1220;
+    const yOf = el => (el.getBoundingClientRect().top - frame.getBoundingClientRect().top) / z();
+    const bottomOf = el => (el.getBoundingClientRect().bottom - frame.getBoundingClientRect().top) / z();
+    // the page holds two copies of each layer; the one on show is the highest
+    const shown = id => [...frame.querySelectorAll(`[data-node-id="${id}"], [data-copy-node-id="${id}"]`)]
+      .filter(e => e.getBoundingClientRect().height > 0).sort((p, q) => yOf(p) - yOf(q))[0];
+    const a = shown("34:1073"), b = shown("34:1072"), cta = document.querySelector(".fp-cta");
+    if (!a || !b || !cta) return;
+    const L = -11.79, W = 1234.51, G = 9.2, w = (W - G) / 2, h = w * 432.85 / 612.65, GAP = 64;
+    const srcs = [a, b].map(e => e.querySelector("img").getAttribute("src"));
+    // 1) out of Final Product: the row goes, the four details under it move up
+    const rowTop = yOf(a);
+    makeCaseRoom(rowTop - 0.5, rowTop + h + G - 0.5).move(-(h + G));
+    // 2) in: the end of the research block, GAP under its line; the block keeps Final Concept System
+    //    160 px under its bottom (relayout, above), so the page below makes room by itself
+    const row = document.createElement("div");
+    row.className = "fr-renders";
+    row.style.cssText = `position:relative;height:${h}px;margin-top:${GAP}px`;
+    row.innerHTML = srcs.map((src, k) =>
+      `<img src="${src}" alt="${k ? "Verdure units from above" : "Verdure units in a room"}" decoding="async" ` +
+      `style="position:absolute;left:${L + k * (w + G)}px;top:0;width:${w}px;height:${h}px;object-fit:cover;border-radius:4.313px">`).join("");
+    cta.after(row);
+  })();
+</script>
+<script>
   // Spacing: every section title gets at least 56 px before what follows it (Storyboard,
   // Brainstorm and Outcome & Reflection sat 30–44 px above what follows). Measured once the page has laid itself out;
   // what lies below moves down (case rooms).
