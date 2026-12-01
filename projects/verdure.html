@@ -849,7 +849,15 @@
       } else { title.textContent = ""; desc.innerHTML = hint; }
       syncComps();
     };
-    cardEls.forEach((c, f) => c.addEventListener("click", () => show(f)));
+    // opening a flow brings the whole block into view, its title and text included: the grey band's
+    // top to the top of the window (or, if the band fits, the band centred)
+    const reveal = () => {
+      const r = box.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom <= innerHeight) return;
+      const dy = r.height <= innerHeight ? r.top - (innerHeight - r.height) / 2 : r.top;
+      scrollBy({ top: dy, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    };
+    cardEls.forEach((c, f) => c.addEventListener("click", () => { show(f); reveal(); }));
     box.querySelector(".fl-close").addEventListener("click", e => { e.stopPropagation(); show(-1); });
     box.addEventListener("click", e => { if (open >= 0 && e.target.matches(".fl-bg, .fl-inner")) show(-1); });
     document.addEventListener("click", e => { if (open >= 0 && !box.contains(e.target)) show(-1); });
