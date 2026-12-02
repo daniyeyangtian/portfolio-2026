@@ -81,6 +81,9 @@
 .vh-screen .layer { position: absolute; inset: 0; overflow: hidden; background: #f4f5f5; }
 .vh-screen .band { position: absolute; left: 0; width: 100%; overflow: hidden; }
 .vh-screen .band img { position: absolute; left: 0; width: 100%; max-width: none; height: auto; display: block; }
+.vh-screen .ov { position: absolute; left: 0; top: 0; width: 690px; height: 1497px; transform-origin: 0 0; transform: scale(calc(300 / 690)); pointer-events: none; }
+.vh-screen .ov > * { position: absolute; display: block; box-sizing: border-box; }
+.vh-screen .ov .num { font: 300 10px/1 'Host Grotesk', sans-serif; color: #1a1b19; white-space: nowrap; }
 .vh-tap { position: absolute; width: 11.7%; aspect-ratio: 1; border-radius: 50%; background: rgba(26,27,25,.28);
           box-shadow: 0 0 0 2px rgba(255,255,255,.7); opacity: 0; pointer-events: none; z-index: 5; transform: translate(-50%,-50%); }
 .vh-cap { position: absolute; left: 780px; top: 250px; width: 220px; font-family: 'Instrument Sans', sans-serif; }
@@ -247,9 +250,9 @@
   const BANDS = {"1-1": [[0.12, 0.576], [0.591, 0.635], [0.637, 0.687], [0.692, 0.723], [0.727, 0.754], [0.848, 0.874], [0.886, 0.959]], "1-2": [[0.135, 0.224], [0.244, 0.545], [0.561, 0.601], [0.848, 0.87], [0.886, 0.959]], "1-3": [[0.104, 0.122], [0.135, 0.224], [0.244, 0.472], [0.48, 0.603], [0.616, 0.677], [0.886, 0.959]], "1-4": [[0.126, 0.188], [0.206, 0.295], [0.314, 0.579], [0.587, 0.634], [0.848, 0.87], [0.886, 0.959]], "2-1": [[0.101, 0.118], [0.136, 0.224], [0.241, 0.599], [0.631, 0.657], [0.675, 0.729], [0.75, 0.798], [0.82, 0.87], [0.89, 0.959]], "2-2": [[0.101, 0.127], [0.134, 0.415], [0.423, 0.828], [0.899, 0.958]], "2-3": [[0.101, 0.122], [0.136, 0.216], [0.239, 0.519], [0.528, 0.643], [0.886, 0.959]], "2-4": [[0.101, 0.12], [0.136, 0.174], [0.18, 0.217], [0.239, 0.542], [0.551, 0.718], [0.886, 0.959]], "3-1": [[0.101, 0.122], [0.143, 0.232], [0.246, 0.51], [0.518, 0.717], [0.846, 0.87], [0.886, 0.959]], "3-2": [[0.105, 0.122], [0.143, 0.232], [0.247, 0.478], [0.494, 0.569], [0.578, 0.729], [0.85, 0.87], [0.887, 0.957]], "3-3": [[0.102, 0.121], [0.19, 0.25], [0.254, 0.729], [0.814, 0.882], [0.887, 0.959]], "3-4": [[0.104, 0.122], [0.126, 0.188], [0.206, 0.296], [0.314, 0.482], [0.483, 0.648], [0.846, 0.87], [0.886, 0.959]], "4-1": [[0.101, 0.121], [0.136, 0.225], [0.24, 0.289], [0.301, 0.33], [0.349, 0.378], [0.401, 0.426], [0.439, 0.74], [0.886, 0.959]], "4-2": [[0.104, 0.122], [0.136, 0.174], [0.18, 0.224], [0.239, 0.607], [0.615, 0.738], [0.886, 0.959]], "4-3": [[0.104, 0.122], [0.136, 0.225], [0.239, 0.399], [0.407, 0.643], [0.651, 0.746], [0.83, 0.853], [0.886, 0.959]], "4-4": [[0.101, 0.118], [0.131, 0.268], [0.277, 0.395], [0.409, 0.43], [0.432, 0.639], [0.651, 0.88], [0.915, 0.955]]};
   // per screen: taps (fractions of the screen) and how it leads on; a row tap grows its row (r: x0 y0 x1 y1)
   const STEPS = [
-    [{ taps: [[.5, .923]], next: "wipe" }, { taps: [[.5, .923]], next: "wipe" }, { taps: [[.5, .923]], next: "wipe" }, { taps: [[.5, .923]], next: "flow" }],
+    [{ taps: [[.5, .923]], next: "wipe" }, { taps: [[.5, .923]], next: "wipe" }, { taps: [[.5, .923]], next: "wipe", fx: "heights", hold: 500 }, { taps: [[.5, .923]], next: "flow" }],
     [{ taps: [[.386, .923]], next: "push" }, { taps: [[.5, .658]], next: "expand", r: [.05, .63, .95, .69] }, { taps: [[.5, .923]], next: "wipe" }, { taps: [[.5, .923]], next: "flow" }],
-    [{ taps: [[.5, .923]], next: "wipe" }, { taps: [[.11, .618], [.5, .923]], next: "wipe" }, { taps: [], hold: 1400, next: "push" }, { taps: [[.5, .923]], next: "flow" }],
+    [{ taps: [[.5, .923]], next: "wipe" }, { taps: [[.11, .618], [.5, .923]], next: "wipe", fx: "target", hold: 400 }, { taps: [], hold: 1400, next: "push" }, { taps: [[.5, .923]], next: "flow" }],
     [{ taps: [[.5, .471]], next: "expand", r: [.04, .44, .96, .5] }, { taps: [[.5, .923]], next: "wipe" }, { taps: [[.5, .923]], next: "push" }, { taps: [], hold: 1200, next: "flow" }],
   ];
   const OUT = "cubic-bezier(.22,1,.36,1)", pct = v => +(v * 100).toFixed(3) + "%";
@@ -259,6 +262,39 @@
     b.className = "band"; b.style.top = pct(y0); b.style.height = pct(h);
     b.innerHTML = `<img alt="" src="${src}" style="top:${pct(-y0 / h)};height:${pct(1 / h)}">`;
     return b;
+  };
+  // screens with a number you set: what moves is redrawn over the screenshot (positions in its own
+  // px, 690 x 1497) and moves when the screen plays. A patch hides what the screenshot has there.
+  const num = (k, x, top, cap, t, extra = "") => `<span class="num" data-k="${k}" style="left:${x - cap * .117}px;top:${top - cap * .2}px;font-size:${cap / .7}px;${extra}">${t}</span>`;
+  const numR = (k, right, top, cap, t, extra = "") => `<span class="num" data-k="${k}" style="right:${690 - right - cap * .06}px;top:${top - cap * .2}px;font-size:${cap / .7}px;text-align:right;${extra}">${t}</span>`;
+  const patch = (x, y, w, h, bg) => `<i style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg}"></i>`;
+  const SX = v => 71 + (v - 60) * 548 / 120;   // the slider's scale: 60 at x 71, 180 at x 619
+  const FX = {
+    // Height: the target slides from Now (148) to elbow height (105) and its field counts down;
+    // the check is tapped (fills green, the tick pops)
+    target: {
+      html: patch(330, 496, 152, 44, "#f4f4f4") + num("val", 335, 504, 27, "105 cm") +
+        patch(62, 588, 566, 44, "#fff") + `<i style="left:71px;top:608px;width:548px;height:10px;border-radius:5px;background:#e3e5e4"></i>` +
+        `<i data-k="fill" style="top:608px;height:10px;background:#73d099"></i>` +
+        `<i style="left:${SX(148) - 11}px;top:602px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #1a1b19"></i>` +
+        `<i data-k="thumb" style="top:594px;width:38px;height:38px;border-radius:50%;background:#fff;border:6px solid #73d099"></i>` +
+        `<i data-k="box" style="left:70px;top:904px;width:42px;height:42px;border-radius:50%;background:#73d099;opacity:0"><svg viewBox="0 0 42 42" width="42" height="42" style="position:absolute;left:0;top:0"><path d="M13 21.5l5.5 5.5L29.5 16" fill="none" stroke="#1a1b19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>`,
+      set(q, v) { const x = SX(v); q("thumb").style.left = x - 19 + "px"; const f = q("fill"); f.style.left = x + "px"; f.style.width = Math.max(0, SX(148) - 11 - x) + "px"; q("val").textContent = Math.round(v) + " cm"; },
+      reset(q) { this.set(q, 148); q("box").style.opacity = 0; },
+      run(q, tween) { return tween(148, 105, T(1300), v => this.set(q, v)); },
+      tap(q, i) { if (i === 0) q("box").animate([{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1.15)", offset: .6 }, { opacity: 1, transform: "none" }], { duration: T(420), easing: OUT, fill: "forwards" }); },
+    },
+    // Setting your heights: + steps your height up to 168; Standing and Seated follow it
+    heights: {
+      html: patch(292, 514, 154, 44, "#fff") + numR("h", 437, 522, 28, "168 cm", "letter-spacing:-.045em") +
+        patch(70, 806, 104, 52, "#fff") + num("std", 74, 813, 38, "105", "letter-spacing:-.055em") +
+        patch(266, 806, 70, 52, "#fff") + num("seat", 271, 813, 38, "72", "letter-spacing:-.055em"),
+      set(q, v) { q("h").textContent = Math.round(v) + " cm"; q("std").textContent = Math.round(v * .625); q("seat").textContent = Math.round(v * .43); },
+      reset(q) { this.set(q, 160); },
+      async run(q, tween, tapAt, wait) {
+        for (let v = 161; v <= 168; v++) { tapAt([.849, .358]); this.set(q, v); await wait(T(240)); }
+      },
+    },
   };
   const tap = scr.querySelector(".vh-tap");
   const seq = [];
@@ -272,8 +308,15 @@
       const m = band(src, a, b); moving.push(m); L.appendChild(m); y = b;
     });
     if (y < 1) L.appendChild(band(src, y, 1));
+    const fx = STEPS[f][k].fx && FX[STEPS[f][k].fx];
+    let q = null;
+    if (fx) {   // the overlay builds in with the screen (its wrapper moves; the overlay inside keeps its scale)
+      const w = document.createElement("span"); w.className = "band"; w.style.cssText = "top:0;height:100%;overflow:visible";
+      w.innerHTML = `<span class="ov">${fx.html}</span>`; L.appendChild(w); moving.push(w);
+      q = k2 => w.querySelector(`[data-k="${k2}"]`);
+    }
     scr.insertBefore(L, tap);
-    return { el: L, moving };
+    return { el: L, moving, fx, q };
   });
   const no = document.querySelector(".vh-no"), name = document.querySelector(".vh-name"), bars = [...document.querySelectorAll(".vh-bars i")];
   const caption = f => { no.textContent = `0${f + 1} / 04`; name.textContent = NAMES[f]; };
@@ -283,18 +326,29 @@
     { duration: T(560), delay: delay + i * T(85), easing: OUT, fill: "backwards" }));
   let on = false, run = 0, timer = 0, cur = 0;
   const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
+  const tween = (a, b, d, fn) => new Promise(res => {
+    const t0 = performance.now(), e = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const step = now => { const p = Math.min(1, (now - t0) / d); fn(a + (b - a) * e(p)); p < 1 && on ? requestAnimationFrame(step) : res(); };
+    requestAnimationFrame(step);
+  });
+  const tapAt = p => {
+    tap.style.left = pct(p[0]); tap.style.top = pct(p[1]);
+    tap.animate([{ opacity: 0, transform: "translate(-50%,-50%) scale(.4)" }, { opacity: .9, offset: .3, transform: "translate(-50%,-50%) scale(1)" },
+                 { opacity: 0, transform: "translate(-50%,-50%) scale(1.6)" }], { duration: T(520), easing: "ease-out" });
+  };
   const go = async (i, id) => {
     const live = () => on && id === run, l = layers[i], { f, k, st } = seq[i];
     setBars(f, (k + .5) / 4);
     await wait(T(st.hold || 1100)); if (!live()) return;
+    if (l.fx) { await l.fx.run(l.q, tween, tapAt, wait); if (!live()) return; await wait(T(350)); if (!live()) return; }
     let at = [.5, .5];
-    for (const p of st.taps) {
-      at = p; tap.style.left = pct(p[0]); tap.style.top = pct(p[1]);
-      tap.animate([{ opacity: 0, transform: "translate(-50%,-50%) scale(.4)" }, { opacity: .9, offset: .3, transform: "translate(-50%,-50%) scale(1)" },
-                   { opacity: 0, transform: "translate(-50%,-50%) scale(1.6)" }], { duration: T(520), easing: "ease-out" });
-      await wait(T(320)); if (!live()) return;
+    for (const [ti, p] of st.taps.entries()) {
+      at = p; tapAt(p);
+      if (l.fx && l.fx.tap) l.fx.tap(l.q, ti);
+      await wait(T(ti < st.taps.length - 1 ? 700 : 320)); if (!live()) return;
     }
     const n = (i + 1) % seq.length, nx = layers[n], t = st.next;
+    if (nx.fx) nx.fx.reset(nx.q);   // the next screen starts from its numbers' first values
     nx.el.style.visibility = "visible"; nx.el.style.zIndex = 3;
     let dur = T(450);
     if (t === "wipe") {
