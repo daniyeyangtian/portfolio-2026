@@ -187,9 +187,7 @@
   }
   .track-cover.is-art { display: grid; place-items: center; background: linear-gradient(135deg, #b9a5e6, var(--accent)); color: #fff; font: italic 400 38px/1 "Instrument Serif", Georgia, serif; }
   .track-info { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 0 2px; }
-  /* one line per project, saying what it was (the same as on the Featured cards); the playing bars follow its last word */
-  .track-title { display: block; margin-bottom: 12px; font-size: 16px; font-weight: 500; line-height: 1.3; }
-  .track-title .eq { margin-left: 4px; vertical-align: baseline; }
+  .track-title { display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 500; line-height: 1.2; }
   .track-sub { display: flex; flex-wrap: wrap; column-gap: 1.2em; margin-top: 4px; font: 500 13px/1.4 'Instrument Sans', sans-serif; color: var(--ink-muted); margin-bottom: 12px; }
   .track-bar { display: block; position: relative; height: 4px; margin-top: auto; border-radius: 2px; background: #ecebef; overflow: hidden; }
   .track-bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p) * 100%); border-radius: 2px; background: var(--accent); transition: width 1.6s cubic-bezier(.3, 0, .2, 1); }
@@ -431,7 +429,8 @@
       <li><a class="track" href="projects.html?p=verdure" style="--accent:#6fd197">
         <span class="track-art"><span class="track-cover is-scene" style="--scene: #5d7a2a url(assets/home3/verdure-grass.jpg)" aria-hidden="true"><img src="assets/home3/verdure-screen.png" alt=""></span></span>
         <span class="track-info">
-          <span class="track-title">Helping a $670M furniture brand bring a vertical garden to your height. <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          <span class="track-title">Verdure <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          <span class="track-sub"><span>Client project</span><span>UX/UI</span><span>Complex system</span></span>
           <span class="track-bar" style="--p:.62"><i></i></span>
           <span class="track-time"><span>Track 01</span></span>
         </span>
@@ -439,7 +438,8 @@
       <li><a class="track" href="projects.html?p=clicket" style="--accent:#ff6f6f">
         <span class="track-art"><span class="track-cover is-scene" style="--scene: #eee url(assets/home3/clicket-cameras.jpg)" aria-hidden="true"><img src="assets/home3/clicket-screen.png?v=2" alt=""></span></span>
         <span class="track-info">
-          <span class="track-title">Helping new photographers find their footing in a $7.7B camera market. <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          <span class="track-title">Clicket <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          <span class="track-sub"><span>Physical product</span><span>App</span><span>Service</span></span>
           <span class="track-bar" style="--p:.38"><i></i></span>
           <span class="track-time"><span>Track 02</span></span>
         </span>
@@ -447,7 +447,8 @@
       <li><a class="track" href="projects.html?p=fabric" style="--accent:#8a6cc0">
         <span class="track-art"><span class="track-cover is-art" aria-hidden="true">Fabric</span></span>
         <span class="track-info">
-          <span class="track-title">Helping Microsoft Fabric reach small businesses that now ask AI what software to buy. <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          <span class="track-title">Microsoft Fabric <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          <span class="track-sub"><span>Client project</span><span>AI</span><span>UX research</span></span>
           <span class="track-bar" style="--p:0"><i></i></span>
           <span class="track-time"><span>Track 03</span></span>
         </span>
