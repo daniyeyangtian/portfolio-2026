@@ -278,11 +278,17 @@
         `<i data-k="fill" style="top:608px;height:10px;background:#73d099"></i>` +
         `<i style="left:${SX(148) - 11}px;top:602px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #1a1b19"></i>` +
         `<i data-k="thumb" style="top:594px;width:38px;height:38px;border-radius:50%;background:#fff;border:6px solid #73d099"></i>` +
-        `<i data-k="box" style="left:70px;top:904px;width:42px;height:42px;border-radius:50%;background:#73d099;opacity:0"><svg viewBox="0 0 42 42" width="42" height="42" style="position:absolute;left:0;top:0"><path d="M13 21.5l5.5 5.5L29.5 16" fill="none" stroke="#1a1b19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>`,
+        `<i data-k="box" style="left:70px;top:904px;width:42px;height:42px;border-radius:50%;background:#73d099;opacity:0"><svg viewBox="0 0 42 42" width="42" height="42" style="position:absolute;left:0;top:0"><path d="M13 21.5l5.5 5.5L29.5 16" fill="none" stroke="#1a1b19" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>` +
+        // Lower frame: pale until the area is confirmed, then full green
+        `<i data-k="btn" style="left:35px;top:1334px;width:620px;height:92px;border-radius:46px;background:#6fd197;opacity:0;display:flex;align-items:center;justify-content:center;font:500 28px/1 'Figtree',sans-serif;color:#1a1b19;letter-spacing:-.005em">Lower frame 43 cm</i>`,
       set(q, v) { const x = SX(v); q("thumb").style.left = x - 19 + "px"; const f = q("fill"); f.style.left = x + "px"; f.style.width = Math.max(0, SX(148) - 11 - x) + "px"; q("val").textContent = Math.round(v) + " cm"; },
-      reset(q) { this.set(q, 148); q("box").style.opacity = 0; },
+      reset(q) { this.set(q, 148); ["box", "btn"].forEach(k => q(k).getAnimations().forEach(a => a.cancel())); },   // the last loop's check and button undone
       run(q, tween) { return tween(148, 105, T(1300), v => this.set(q, v)); },
-      tap(q, i) { if (i === 0) q("box").animate([{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1.15)", offset: .6 }, { opacity: 1, transform: "none" }], { duration: T(420), easing: OUT, fill: "forwards" }); },
+      tap(q, i) {
+        if (i !== 0) return;
+        q("box").animate([{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "scale(1.15)", offset: .6 }, { opacity: 1, transform: "none" }], { duration: T(420), easing: OUT, fill: "forwards" });
+        q("btn").animate([{ opacity: 0 }, { opacity: 1 }], { duration: T(380), delay: T(450), easing: "ease-out", fill: "forwards" });   // confirmed: Lower lights up
+      },
     },
     // Setting your heights: + steps your height up to 168; Standing and Seated follow it
     heights: {
@@ -345,7 +351,7 @@
     for (const [ti, p] of st.taps.entries()) {
       at = p; tapAt(p);
       if (l.fx && l.fx.tap) l.fx.tap(l.q, ti);
-      await wait(T(ti < st.taps.length - 1 ? 700 : 320)); if (!live()) return;
+      await wait(T(ti < st.taps.length - 1 ? 1300 : 320)); if (!live()) return;   // a tap that changes something gets time to be seen
     }
     const n = (i + 1) % seq.length, nx = layers[n], t = st.next;
     if (nx.fx) nx.fx.reset(nx.q);   // the next screen starts from its numbers' first values
