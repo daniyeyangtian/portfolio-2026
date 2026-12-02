@@ -129,7 +129,7 @@
   /* open: grows taller from its bottom edge (still joined to the front there), so its
      colour stands above the front */
   .pocket.is-open .pocket-back { top: 254px; height: 256px; transform: perspective(700px) rotateX(6deg); }
-  /* Back: the project's signature colour (--tint), cool grey for placeholders; it tips
+  /* Back: the project's signature colour (--tint); it tips
      away from you while the pocket is open, the front toward you, so the pocket gapes.
      Front: translucent white with a thumb notch dipped into its top edge, frosting
      over a little more (and tipping open) while the pocket is open. */
@@ -198,19 +198,12 @@
   .pi-vs span { color: var(--ink-faint); }
   .pi-vs i { font: 400 18px/1 'Instrument Sans', sans-serif; font-style: normal; color: var(--ink-faint); }
   .pi-vs span + i + span { color: color-mix(in srgb, var(--tint, #888) 75%, #000); }
-  /* blank card, for a pocket whose project isn't up yet */
-  .pi-blank { cursor: default; }
-  .pi-blank .pi-inner {
-    aspect-ratio: var(--ar); border-radius: 4px; background: var(--paper, #f4f5f7);
-    box-shadow: 0 0 0 .5px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.08), 0 8px 18px rgba(0,0,0,.06);
-  }
 
   .pocket-name {
     margin-top: 10px; font: 500 14px/1.3 'Instrument Sans', sans-serif; color: var(--ink-muted);
     transition: color .3s;
   }
   .pocket-col.is-open .pocket-name { color: var(--ink); }
-  .pocket-col.is-soon .pocket-name { color: var(--ink-faint); }
 
   @media (max-width: 900px) {
     html, body { overflow: auto; height: auto; }
@@ -314,12 +307,11 @@
       slots: [[-112, -305, -4], [112, -300, 3], [-112, -132, 3], [112, -138, -3]]
     }
   };
-  // the overview's pockets, in order; a pocket without a project id is a placeholder
+  // the overview's pockets, in order: three projects, no more
   const POCKETS = [
     { id: "verdure" },
     { id: "clicket" },
-    { id: "fabric" },
-    { title: "Coming soon", pieces: [{ blank: "#eef0f3", w: 140, ar: 1.4 }, { blank: "#f3f4f6", w: 120, ar: .85 }, { blank: "#f0f1f3", w: 150, ar: 1.3 }] }
+    { id: "fabric" }
   ];
   const FIRST = POCKETS[0].id;   // scrolling down on the overview goes into this one
   const SPY_OFFSET = 0.3; // a section becomes current once it reaches 30% down the viewer
@@ -646,11 +638,10 @@
     }
 
     function make(def, n) {
-      const proj = PROJECTS[def.id], title = proj ? proj.title : def.title;
+      const proj = PROJECTS[def.id], title = proj.title;
       const col = document.createElement("div");
-      const tint = (proj || def).color;
-      col.className = "pocket-col" + (proj || tint ? "" : " is-soon");
-      if (tint) col.style.setProperty("--tint", tint);
+      col.className = "pocket-col";
+      col.style.setProperty("--tint", proj.color);
       col.innerHTML = `<div class="pocket-wrap"><div class="pocket">
           <div class="pocket-back"></div><div class="pocket-front"></div>
           <button type="button" class="pocket-hit" aria-expanded="false" aria-label="Open ${title}"></button>
@@ -658,23 +649,22 @@
       grid.append(col);
       const el = col.querySelector(".pocket"), hit = col.querySelector(".pocket-hit");
       const front = col.querySelector(".pocket-front");
-      const items = proj ? proj.pocket : def.pieces, slots = (proj && proj.slots) || SLOTS[items.length] || SLOTS[6];
+      const items = proj.pocket, slots = proj.slots || SLOTS[items.length] || SLOTS[6];
       const rnd = rand(n * 7919 + 13);
       const me = { id: def.id, col, el, hit, open: false, pieces: [] };
 
       me.pieces = items.map((it, i) => {
         const w = Math.round(it.w * PIECE);
-        const node = document.createElement(proj ? "button" : "div");
-        if (proj) { node.type = "button"; node.tabIndex = -1; node.setAttribute("aria-label", `Open ${title}`); }
-        node.className = "pi " + (it.photo ? "pi-photo" : it.sticker ? "pi-sticker" : it.track ? "pi-track" : it.vs ? "pi-vs" : "pi-blank");
+        const node = document.createElement("button");
+        node.type = "button"; node.tabIndex = -1; node.setAttribute("aria-label", `Open ${title}`);
+        node.className = "pi " + (it.photo ? "pi-photo" : it.sticker ? "pi-sticker" : it.track ? "pi-track" : "pi-vs");
         node.style.setProperty("--w", w + "px");
         if (it.ar) node.style.setProperty("--ar", it.ar);
-        if (it.blank) node.style.setProperty("--paper", it.blank);
         node.innerHTML = `<span class="pi-inner">${
           it.photo || it.sticker ? `<img src="${it.photo || it.sticker}" alt="" draggable="false">` :
           it.track ? `<span class="chips">${it.track.split(" · ").map(t => `<small>${t}</small>`).join("")}</span><i>Track ${it.n}</i>` :
-          it.vs ? `<span>${it.vs[0]}</span><i>vs</i><span>${it.vs[1]}</span>` : ""}</span>`;
-        const h = it.photo ? w / it.ar + 10 : it.sticker ? w : it.track || it.vs ? 150 : w / it.ar;
+          `<span>${it.vs[0]}</span><i>vs</i><span>${it.vs[1]}</span>`}</span>`;
+        const h = it.photo ? w / it.ar + 10 : it.sticker ? w : 150;
         // Tucked: blown up to nearly fill the pocket's width and sunk deep, its bottom near
         // the pocket's floor (the front is 210 tall), but always with a strip above the edge.
         const k = it.sticker ? 1.3 : Math.min(205 / w, 215 / h), hk = h * k;   // a sticker stays sticker-sized
@@ -685,7 +675,7 @@
         const slot = slots[i];
         node.style.setProperty("--unrot", -slot[2] + "deg");
         node.style.transform = tf(stack); node.style.zIndex = Z_BEHIND + i;
-        if (proj) node.addEventListener("click", () => { if (me.open) openProject(def.id); else show(me); });
+        node.addEventListener("click", () => { if (me.open) openProject(def.id); else show(me); });
         el.insertBefore(node, front);
         return { node, h, w, stack, lift, slot, i };
       });
@@ -712,7 +702,7 @@
         else me.lower = setTimeout(() => col.classList.remove("is-raised"), 1200);
         const n = me.pieces.length;
         me.pieces.forEach(p => {
-          if (proj) p.node.tabIndex = next ? 0 : -1;
+          p.node.tabIndex = next ? 0 : -1;
           if (next) {
             // the whole stack rises out of the pocket together, then without a pause each
             // piece fans out to its slot, one after another
@@ -758,7 +748,7 @@
     stage.addEventListener("pointerdown", e => { lastPointer = e.pointerType; }, true);
     // clicking an open pocket goes into its project, like clicking one of its pieces
     pockets.forEach(p => p.hit.addEventListener("click", e => {
-      if (current === p && PROJECTS[p.id]) openProject(p.id);
+      if (current === p) openProject(p.id);
       else if (e.detail === 0 || lastPointer !== "mouse") show(current === p ? null : p);
     }));
     // touch: tap outside the spread to close
@@ -768,9 +758,9 @@
       if (e.key === "Escape" && current) { const p = current; show(null); p.hit.focus(); }
     });
 
-    // four in a row; two by two on narrow screens
+    // all in one row; two by two on narrow screens
     function fit() {
-      const perRow = matchMedia("(max-width: 900px)").matches ? 2 : 4, rows = Math.ceil(pockets.length / perRow);
+      const perRow = matchMedia("(max-width: 900px)").matches ? 2 : pockets.length, rows = Math.ceil(pockets.length / perRow);
       // a pocket is ~62% of its column; the outer columns get extra side room so their
       // spread (about 300px either side of the pocket's centre, at full size) stays in view
       const k = .62 / 240, REACH = 300;
@@ -782,7 +772,8 @@
       // The box's top ~280px is room for the spread, so centring the box sits the pockets
       // low. Lift it so the pockets and names are centred, as far as the spread allows.
       const boxTop = (stage.clientHeight - rows * 540 * s) / 2;
-      const lift = rows === 1 ? Math.max(0, Math.min(140 * s, boxTop + 40 * s - 8)) : 0;
+      // ...but not so far that a spread reaching above the box (Fabric's, ~80px) runs under the nav
+      const lift = rows === 1 ? Math.max(0, Math.min(140 * s, boxTop + 40 * s - 8, boxTop - 84 * s - 12)) : 0;
       grid.style.marginTop = -2 * lift + "px";
     }
     addEventListener("resize", fit);
