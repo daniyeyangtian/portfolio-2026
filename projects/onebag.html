@@ -115,8 +115,35 @@
   .rules li { margin-bottom: 8px; break-inside: avoid; font: 400 15px/1.45 'Instrument Sans', sans-serif; color: var(--muted); }
   .boards { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; margin-top: 18px; align-items: start; }
   .boards img { border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
-  .scrollbox { max-height: 760px; overflow: auto; border-radius: 16px; background: var(--grey); padding: 12px; }
-  .scrollbox img { width: 640px; margin: 0 auto; border-radius: 10px; }
+
+  /* ---------- iterations: one large card per change, in a row you scroll sideways ---------- */
+  .iter-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 110px; }
+  .iter-head .body { margin-top: 12px; max-width: 640px; }
+  .iter-nav { display: flex; align-items: center; gap: 10px; flex: none; }
+  .iter-nav span { min-width: 54px; text-align: center; font: 500 14px/1 'Instrument Sans', sans-serif; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .iter-nav button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #212121; color: #fff; cursor: pointer; display: grid; place-items: center; transition: scale .15s, opacity .2s; }
+  .iter-nav button:active { scale: .96; }
+  .iter-nav button:disabled { opacity: .25; cursor: default; }
+  .iter-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .iter-track { display: flex; gap: 24px; margin: 28px -114px 0; padding: 4px 114px 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 114px;
+                scrollbar-width: none; overscroll-behavior-x: contain; }
+  .iter-track::-webkit-scrollbar { display: none; }
+  .iter-card { flex: 0 0 940px; scroll-snap-align: start; display: grid; grid-template-columns: 300px 1fr; gap: 0 36px; padding: 36px; border-radius: 28px;
+               background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -32px rgba(60,20,30,.25); }
+  .iter-card .no { font: 300 56px/1 'Instrument Sans', sans-serif; color: var(--accent); letter-spacing: -.02em; }
+  .iter-card h3 { margin-top: 18px; font: 500 22px/1.28 'Instrument Sans', sans-serif; }
+  .iter-card .ver { display: inline-block; margin-top: 12px; padding: 5px 10px; border-radius: 999px; background: var(--accent-bg); font: 500 13px/1.2 'Instrument Sans', sans-serif; color: var(--accent-ink); }
+  .iter-card ul { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 10px; }
+  .iter-card li { position: relative; padding-left: 16px; font: 400 15px/1.45 'Instrument Sans', sans-serif; color: var(--muted); }
+  .iter-card li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 2px; background: var(--accent); }
+  .iter-card .why { margin-top: 22px; padding: 16px 18px; border-radius: 16px; background: var(--grey); font: 400 15px/1.45 'Instrument Sans', sans-serif; color: var(--ink); }
+  .iter-card .why b { display: block; margin-bottom: 4px; font: 500 13px/1 'Instrument Sans', sans-serif; color: var(--accent-ink); }
+  .iter-vis { height: 600px; border-radius: 20px; background: var(--grey); padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 18px; overflow: hidden; }
+  .iter-vis img { width: 100%; height: auto; max-height: 100%; object-fit: contain; border-radius: 12px; padding: 12px 14px; background: #fff; }   /* inset, so labels at the frame's edge aren't cut by the corners */
+  .iter-vis.is-scroll { justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; }   /* a tall frame keeps its size and scrolls inside the card */
+  .iter-vis.is-scroll img { max-height: none; flex: none; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: -8px; text-align: center; font: 500 13px/1 'Instrument Sans', sans-serif; color: var(--soft); }
+  .ba span:last-child { color: var(--accent-ink); }
 
   /* ---------- final product: the flows, as rows of screens ---------- */
   .flow { margin-top: 56px; }
@@ -280,13 +307,14 @@
         </div>
       </details>
 
-      <details class="more rise">
-        <summary>Iterations<span>Six versions in Figma, then the built app</span><i aria-hidden="true"></i></summary>
-        <div class="more-in">
-          <p class="body" style="margin-bottom:18px;max-width:760px">From low-fi wireframes to a sticker-on-paper style, a nine-style comparison, and a final pass that rounded the type and simplified colour. A seventh page, “v7 · Built app”, holds the screens pulled back from the running app. Most changes came from seeing screens live in code: square cards fought a round typeface, “−$18” made people do maths, nine heading sizes read as noise.</p>
-          <div class="scrollbox"><img src="../assets/onebag/iterations.jpg" alt="UI iteration log, each change with a before and after" loading="lazy"></div>
+      <div class="iter-head rise">
+        <div>
+          <p class="sub-h">Iterations</p>
+          <p class="body">Six versions in Figma, then a seventh, “v7 · Built app”, pulled back from the running app. Most changes came from seeing the screens live in code. The five biggest, from the Figma log:</p>
         </div>
-      </details>
+        <div class="iter-nav"><button type="button" id="iter-prev" aria-label="Previous change"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button><span id="iter-count" aria-live="polite">1 / 5</span><button type="button" id="iter-next" aria-label="Next change"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button></div>
+      </div>
+      <div class="iter-track rise" id="iter-track" tabindex="0" aria-label="Iterations, one card per change"></div>
     </section>
 
     <!-- ===== Final product ===== -->
@@ -387,6 +415,61 @@
             <figcaption><b>${code} ${name}</b>${design ? "<em>Designed, not built</em>" : ""}${cap}</figcaption></figure>`).join("")}
         </div>
       </div>`).join("");
+  })();
+
+  // the iteration cards: the Figma log's entries 16 to 20, each with its before / after frames
+  (() => {
+    const ITER = [
+      ["16", "Corner radius, one rounded system", "v6", [
+        "4 px square cards next to pill buttons and a rounded typeface: too much contrast",
+        "Now pills for buttons, inputs and chips; 24 or 16 for cards, 12 for images, 8 for small inner blocks",
+        "Secondary buttons go back to pills; filled or outline is the only primary and secondary cue"],
+        "Unbounded is very round, so the square cards were the odd ones out.",
+        `<div class="ba"><span>Before</span><span>After</span></div><img src="../assets/onebag/iter/16a.jpg" alt="Chat home before (square cards and buttons) and after (one rounded system)" loading="lazy" style="max-height:calc(100% - 26px)">`],
+      ["17", "Daily brief, from Today cards to a standalone newsletter", "v6 · Daily brief", [
+        "Today cards make you swipe to find news, which is passive; now a brief arrives every morning",
+        "Option A opens with the brief. Option B makes it the first chat message, folded away once read. Both kept for an A/B test",
+        "A2 is a standalone page in a flat newsletter style, with a poster headline and colour blocks instead of cards"],
+        "It gives people a reason to open the app every day, and the daily price checks already produce everything the brief needs.",
+        `<img src="../assets/onebag/iter/17.jpg" alt="Today cards (before), the brief page (option A) and the flat brief (option A2)" loading="lazy">`, 1],
+      ["18", "Three details, Today cards, the price comparison and the price chart", "v6 · A1, A4, A8", [
+        "Today cards drop the tag, big number and two-line caption for one large photo and one line",
+        "The cheapest store gets the spotlight, with the price and “Buy at Nordstrom”; other stores shrink below",
+        "The price chart gets a baseline at the original price, so the saving shows at a glance"],
+        "Everything had the same weight, so nothing stood out.",
+        ["18a", "18b", "18c"].map(n => `<img src="../assets/onebag/iter/${n}.jpg" alt="" loading="lazy">`).join("")],
+      ["19", "Type pairing, Inter to DM Sans, black headings toned down", "v6, all screens", [
+        "Body and UI text move from Inter to DM Sans, whose rounder a, g and e echo Unbounded",
+        "Black bold headings drop to SemiBold, and nine heading sizes shrink to two (22 and 18)",
+        "Only Unbounded shouts (display type, prices, the wordmark); every other heading just talks"],
+        "Narrow Inter Black next to wide Unbounded looked like two people shouting at once.",
+        ["19a", "19b"].map(n => `<img src="../assets/onebag/iter/${n}.jpg" alt="" loading="lazy">`).join("")],
+      ["20", "Prices, no “−$18”, show the was and now price", "v6 · A0, A1, B", [
+        "Every “−$18” becomes a struck original price plus the new one ($98 struck, then $80)",
+        "The price tag on the item photo is gone; the price appears once, next to the title",
+        "The drop tag on grid cards stays, as the signal for which items dropped"],
+        "With “−$18” you have to do the maths. The new price next to the struck original reads instantly, like a real price tag.",
+        ["20a", "20b", "20c"].map(n => `<img src="../assets/onebag/iter/${n}.jpg" alt="" loading="lazy">`).join("")],
+    ];
+    const track = document.getElementById("iter-track");
+    track.innerHTML = ITER.map(([no, h, ver, pts, why, vis, scroll]) => `
+      <article class="iter-card" aria-label="Change ${no}, ${h}">
+        <div>
+          <p class="no">${no}</p><h3>${h}</h3><span class="ver">${ver}</span>
+          <ul>${pts.map(p => `<li>${p}</li>`).join("")}</ul>
+          <p class="why"><b>Why</b>${why}</p>
+        </div>
+        <div class="iter-vis${scroll ? " is-scroll" : ""}"${scroll ? ' tabindex="0" aria-label="Scroll to see the whole frame"' : ""}>${vis}</div>
+      </article>`).join("");
+    const cards = [...track.children], prev = document.getElementById("iter-prev"), next = document.getElementById("iter-next"), count = document.getElementById("iter-count");
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const at = () => Math.round(track.scrollLeft / step());
+    const show = () => { const i = Math.min(cards.length - 1, at()); count.textContent = `${i + 1} / ${cards.length}`; prev.disabled = i <= 0; next.disabled = i >= cards.length - 1; };
+    const go = d => track.scrollTo({ left: (at() + d) * step(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    prev.onclick = () => go(-1); next.onclick = () => go(1);
+    track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
+    track.addEventListener("scroll", show, { passive: true });
+    show();
   })();
 
   // fade blocks up as they come into view
