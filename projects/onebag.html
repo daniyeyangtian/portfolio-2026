@@ -140,6 +140,15 @@
   .iter-vis img { width: 100%; height: auto; max-height: 100%; object-fit: contain; border-radius: 12px; padding: 12px 14px; background: #fff; }   /* inset, so labels at the frame's edge aren't cut by the corners */
   .iter-vis.is-scroll { justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; }   /* a tall frame keeps its size and scrolls inside the card */
   .iter-vis.is-scroll img { max-height: none; flex: none; }
+  .iter-vis .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; height: calc(100% - 26px); }
+  .iter-vis .duo img, .iter-vis img.solo { height: 100%; width: auto; max-width: 100%; margin: 0 auto; padding: 0; background: none; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  .iter-vis img.solo { height: calc(100% - 4px); }
+  .iter-vis .styles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 12px; }
+  .iter-vis .styles figure { margin: 0; }
+  .iter-vis .styles img { padding: 0; background: none; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  .iter-vis .styles figcaption { margin-top: 6px; font: 400 12px/1.3 'Instrument Sans', sans-serif; color: var(--muted); text-align: center; }
+  .iter-vis .styles .is-pick img { box-shadow: 0 0 0 2px var(--accent); }
+  .iter-vis .styles .is-pick figcaption { color: var(--accent-ink); font-weight: 500; }
   .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: -8px; text-align: center; font: 500 13px/1 'Instrument Sans', sans-serif; color: var(--soft); }
   .ba span:last-child { color: var(--accent-ink); }
 
@@ -298,9 +307,9 @@
       <div class="iter-head rise">
         <div>
           <p class="sub-h">Iterations</p>
-          <p class="body">Six versions in Figma, then a seventh, “v7 · Built app”, pulled back from the running app. Most changes came from seeing the screens live in code. The five biggest, from the Figma log:</p>
+          <p class="body">Every version from the Figma file, from the first low-fi to the built app, with the five biggest changes from the iteration log in between.</p>
         </div>
-        <div class="iter-nav"><button type="button" id="iter-prev" aria-label="Previous change"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button><span id="iter-count" aria-live="polite">1 / 5</span><button type="button" id="iter-next" aria-label="Next change"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button></div>
+        <div class="iter-nav"><button type="button" id="iter-prev" aria-label="Previous change"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button><span id="iter-count" aria-live="polite">1 / 13</span><button type="button" id="iter-next" aria-label="Next change"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button></div>
       </div>
       <div class="iter-track rise" id="iter-track" tabindex="0" aria-label="Iterations, one card per change"></div>
     </section>
@@ -407,7 +416,54 @@
 
   // the iteration cards: the Figma log's entries 16 to 20, each with its before / after frames
   (() => {
+    const V = n => `../assets/onebag/versions/${n}.jpg`;
+    const duo = (a, la, b, lb) => `<div class="ba"><span>${la}</span><span>${lb}</span></div><div class="duo"><img src="${V(a)}" alt="${la}" loading="lazy"><img src="${V(b)}" alt="${lb}" loading="lazy"></div>`;
+    const solo = (a, alt) => `<img class="solo" src="${V(a)}" alt="${alt}" loading="lazy">`;
+    const STYLES = [["s-stickers", "Stickers on paper"], ["s-chalkboard", "Chalkboard"], ["s-scarlet", "Scarlet editorial", 1], ["s-zine", "Zine", 1], ["s-whisper", "Whisper", 1],
+                    ["s-monograph", "Monograph"], ["s-gallery", "Gallery"], ["s-opensky", "Open sky"], ["s-linen", "Linen"], ["s-combined", "Combined", 1]];
     const ITER = [
+      ["v1", "Low-fi, a home page with five tabs", "v1 · Low-fi", [
+        "Eleven grey frames: Home, Watchlist, Chat, Bag and Orders as five tabs",
+        "Home led with an alert card (a cheaper price elsewhere) and quick-start buttons that open Chat",
+        "Yellow notes beside each frame said what it was for"],
+        null,
+        solo("v1", "v1 low-fi home screen")],
+      ["v2", "A colour exploration, kept but not used", "v2 · Visual", [
+        "Peach, lime and lilac, with chunky illustrated cards",
+        "Chat moved into the bottom bar as the first tab",
+        "Set aside: the flows weren’t settled yet"],
+        "Colour and type were chosen later, once the low-fi flows held up.",
+        duo("v1", "v1", "v2", "v2, not used")],
+      ["v3", "Chat becomes the home screen", "v3 · Low-fi features", [
+        "Four tabs, Chat, Saved, Bag and Orders; Home and Watchlist folded into them",
+        "Every job starts in chat: Find something, Save a find, Track an order, Start a return",
+        "Frames grouped A, B and C by area, each named after its feature and the agent tool behind it"],
+        "Most jobs start as a question, so the chat had to come first.",
+        duo("v1", "v1", "v3", "v3")],
+      ["v4", "Styled, stickers on paper", "v4 · Styled", [
+        "Pale paper, black outlines, pills and a condensed display face",
+        "One accent and one wash, with a sticker for the price drop",
+        "The first version that looked like a brand"],
+        null,
+        duo("v3", "v3", "v4", "v4")],
+      ["Styles", "Nine styles on the same home screen", "A1 · Style compare", [
+        "The home screen redrawn nine ways, each after a reference: chalkboard, scarlet editorial, zine, whisper, monograph, gallery, open sky, linen",
+        "Three were combined: Scarlet’s single red ink, Whisper’s rounded blocks and the Zine palette",
+        "The rose band, bone body and charcoal tab bar came from here"],
+        null,
+        `<div class="styles">${STYLES.map(([n, l, pick]) => `<figure class="${pick ? "is-pick" : ""}"><img src="${V(n)}" alt="" loading="lazy"><figcaption>${l}</figcaption></figure>`).join("")}</div>`],
+      ["v5", "Final direction, combined", "v5 · Final", [
+        "Rose band, bone body and charcoal tab bar",
+        "One warm red ink, only for the headline, price drops and “See all”",
+        "Rounded white blocks and real pill buttons, with a serif headline"],
+        "A serif headline and a hand-drawn bag, so it doesn’t read as a generic chat app.",
+        duo("s-combined", "Combined, from the style compare", "v5", "v5")],
+      ["v6", "A pass for a rounder, louder brand", "v6 · Mews pass", [
+        "The serif headline became Unbounded, bold and round, in the brand red",
+        "Today cards and buttons tightened up",
+        "The five changes that follow are this pass in detail"],
+        "Unbounded’s round shapes then set the rules for the rest: the radius, the type pairing and how prices read.",
+        duo("v5", "v5", "v6", "v6")],
       ["16", "Corner radius, one rounded system", "v6", [
         "4 px square cards next to pill buttons and a rounded typeface: too much contrast",
         "Now pills for buttons, inputs and chips; 24 or 16 for cards, 12 for images, 8 for small inner blocks",
@@ -438,6 +494,12 @@
         "The drop tag on grid cards stays, as the signal for which items dropped"],
         "With “−$18” you have to do the maths. The new price next to the struck original reads instantly, like a real price tag.",
         ["20a", "20b", "20c"].map(n => `<img src="../assets/onebag/iter/${n}.jpg" alt="" loading="lazy">`).join("")],
+      ["v7", "Built, then pulled back into Figma", "v7 · Built app", [
+        "The app built in Next.js with Claude Code, from the v6 design",
+        "Its screens captured and brought back into Figma as editable layers",
+        "Real product photos, live prices and the final spacing, ready for the next round"],
+        "Most of the iteration came from seeing the screens live; v7 keeps the design and the build in step.",
+        duo("v6", "v6, in Figma", "v7", "v7, the built app")],
     ];
     const track = document.getElementById("iter-track");
     track.innerHTML = ITER.map(([no, h, ver, pts, why, vis, scroll]) => `
@@ -445,7 +507,7 @@
         <div>
           <p class="no">${no}</p><h3>${h}</h3><span class="ver">${ver}</span>
           <ul>${pts.map(p => `<li>${p}</li>`).join("")}</ul>
-          <p class="why"><b>Why</b>${why}</p>
+          ${why ? `<p class="why"><b>Why</b>${why}</p>` : ""}
         </div>
         <div class="iter-vis${scroll ? " is-scroll" : ""}"${scroll ? ' tabindex="0" aria-label="Scroll to see the whole frame"' : ""}>${vis}</div>
       </article>`).join("");
