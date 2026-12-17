@@ -307,9 +307,9 @@
       <div class="iter-head rise">
         <div>
           <p class="sub-h">Iterations</p>
-          <p class="body">Every version from the Figma file, from the first low-fi to the built app, with the five biggest changes from the iteration log in between.</p>
+          <p class="body">From the nine-style comparison to the built app, with the five biggest changes from the Figma iteration log in between.</p>
         </div>
-        <div class="iter-nav"><button type="button" id="iter-prev" aria-label="Previous change"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button><span id="iter-count" aria-live="polite">1 / 13</span><button type="button" id="iter-next" aria-label="Next change"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button></div>
+        <div class="iter-nav"><button type="button" id="iter-prev" aria-label="Previous change"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button><span id="iter-count" aria-live="polite">1 / 9</span><button type="button" id="iter-next" aria-label="Next change"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button></div>
       </div>
       <div class="iter-track rise" id="iter-track" tabindex="0" aria-label="Iterations, one card per change"></div>
     </section>
@@ -422,30 +422,6 @@
     const STYLES = [["s-stickers", "Stickers on paper"], ["s-chalkboard", "Chalkboard"], ["s-scarlet", "Scarlet editorial", 1], ["s-zine", "Zine", 1], ["s-whisper", "Whisper", 1],
                     ["s-monograph", "Monograph"], ["s-gallery", "Gallery"], ["s-opensky", "Open sky"], ["s-linen", "Linen"], ["s-combined", "Combined", 1]];
     const ITER = [
-      ["v1", "Low-fi, a home page with five tabs", "v1 · Low-fi", [
-        "Eleven grey frames: Home, Watchlist, Chat, Bag and Orders as five tabs",
-        "Home led with an alert card (a cheaper price elsewhere) and quick-start buttons that open Chat",
-        "Yellow notes beside each frame said what it was for"],
-        null,
-        solo("v1", "v1 low-fi home screen")],
-      ["v2", "A colour exploration, kept but not used", "v2 · Visual", [
-        "Peach, lime and lilac, with chunky illustrated cards",
-        "Chat moved into the bottom bar as the first tab",
-        "Set aside: the flows weren’t settled yet"],
-        "Colour and type were chosen later, once the low-fi flows held up.",
-        duo("v1", "v1", "v2", "v2, not used")],
-      ["v3", "Chat becomes the home screen", "v3 · Low-fi features", [
-        "Four tabs, Chat, Saved, Bag and Orders; Home and Watchlist folded into them",
-        "Every job starts in chat: Find something, Save a find, Track an order, Start a return",
-        "Frames grouped A, B and C by area, each named after its feature and the agent tool behind it"],
-        "Most jobs start as a question, so the chat had to come first.",
-        duo("v1", "v1", "v3", "v3")],
-      ["v4", "Styled, stickers on paper", "v4 · Styled", [
-        "Pale paper, black outlines, pills and a condensed display face",
-        "One accent and one wash, with a sticker for the price drop",
-        "The first version that looked like a brand"],
-        null,
-        duo("v3", "v3", "v4", "v4")],
       ["Styles", "Nine styles on the same home screen", "A1 · Style compare", [
         "The home screen redrawn nine ways, each after a reference: chalkboard, scarlet editorial, zine, whisper, monograph, gallery, open sky, linen",
         "Three were combined: Scarlet’s single red ink, Whisper’s rounded blocks and the Zine palette",
