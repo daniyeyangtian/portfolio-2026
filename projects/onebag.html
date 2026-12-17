@@ -65,9 +65,6 @@
   .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
   .meta dt { font: 500 14px/1 'Instrument Sans', sans-serif; color: var(--soft); }
   .meta dd { margin: 12px 0 0; font: 400 16px/1.5 'Instrument Sans', sans-serif; color: var(--ink); }
-  .role { list-style: none; padding: 0; display: grid; gap: 10px; margin-top: 18px; }
-  .role li { position: relative; padding-left: 20px; font: 400 16px/1.5 'Instrument Sans', sans-serif; color: var(--muted); }
-  .role li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
   /* ---------- problem ---------- */
   .jobs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
@@ -87,6 +84,7 @@
   /* ---------- development ---------- */
   .decisions { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; counter-reset: d; }
   .decisions li { position: relative; padding: 28px 28px 26px; border-radius: 20px; box-shadow: 0 0 0 1px var(--line); }
+  .decisions li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .decisions li::before { counter-increment: d; content: "0" counter(d); font: 500 15px/1 'Instrument Sans', sans-serif; color: var(--accent); }
   .decisions h3 { margin-top: 14px; font: 500 19px/1.3 'Instrument Sans', sans-serif; }
   .decisions p { margin-top: 10px; font: 400 15px/1.5 'Instrument Sans', sans-serif; color: var(--muted); }
@@ -208,7 +206,7 @@
     <div class="outcome rise" aria-label="Outcome">
       <div class="stat"><b>1</b><span>Working app</span><small>Designed and built solo, runs offline in demo mode</small></div>
       <div class="stat"><b>31</b><span>Screens in 6 flows</span><small>27 captured from the running app</small></div>
-      <div class="stat"><b>11</b><span>Agent tools</span><small>The model talks, the tools hold the facts</small></div>
+      <div class="stat"><b>11</b><span>Agent tools</span><small>Every price on screen comes from store data</small></div>
       <div class="stat"><b>7</b><span>Design versions</span><small>Six in Figma, then the built app</small></div>
     </div>
 
@@ -226,15 +224,6 @@
           <p class="body">The final project for SI 535, a course on building with AI. I set out to design a shopping agent and ended up building it, so that every design decision was tested on a real app instead of only in Figma.</p>
           <p class="body" style="margin-top:16px">So the design and the build ran in a loop. The flows were designed in Figma, <b>built in Next.js with Claude Code</b>, and then pulled back into Figma as editable layers, where most of the iteration happened.</p>
         </div>
-      </div>
-      <div class="split rise" style="margin-top:72px">
-        <h2 class="h2">My role</h2>
-        <ul class="role">
-          <li>Defined the product: three jobs (save, watch, decide) and where the agent stops and the brand takes over</li>
-          <li>Designed 6 flows and 31 screens, and a design system, through six versions in Figma</li>
-          <li>Built the app in Next.js and React with Claude Code, including the agent's 11 tools</li>
-          <li>Made the 3D opening animation in Three.js</li>
-        </ul>
       </div>
     </section>
 
@@ -275,8 +264,7 @@
         <li class="rise"><h3>Chat is the home screen, tabs are the memory</h3><p>Most jobs start as a question (“where’s my order?”). Saved, Bag and Orders hold the answers afterwards.</p></li>
         <li class="rise"><h3>The user confirms every match</h3><p>Identifying a product from a screenshot can be wrong. Nothing is saved or watched until you say “yes, that one”.</p></li>
         <li class="rise"><h3>Checkout and returns hand off to the brand</h3><p>onebag never takes payment. It opens the brand’s own cart or return page, already pointed at the right item.</p></li>
-        <li class="rise"><h3>The model talks, the tools hold the facts</h3><p>The agent never writes a price itself. Every tool returns data plus cards, and the UI renders prices from that data.</p></li>
-        <li class="rise"><h3>Zero-account demo mode</h3><p>Anyone can run it. A rule-based agent calls the same 11 tools offline, so every flow works the same way every time.</p></li>
+        <li class="rise"><h3>Prices come from store data, never from the AI</h3><p>The AI writes the conversation, but every price, date and return window on screen is read straight from store data, so it can’t make a number up. One wrong price and nobody trusts the agent again.</p></li>
         <li class="rise"><h3>One store for the whole app</h3><p>Chat and tabs read the same data, so adding to the bag in chat updates the badge instantly, even across tabs.</p></li>
       </ol>
 
