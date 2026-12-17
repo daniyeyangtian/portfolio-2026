@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>Dani Tian Portfolio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+  /* onebag case study (SI 535 final project). Written as HTML in the same frame as the Fabric page:
+     a 1220 px frame scaled to the window (projects.html reads its zoom), section titles 500 28 px at
+     x 114, body 16 px grey, 160 between sections. Colours are onebag's own (Rose, Ember, Ink, its grey);
+     Unbounded is only used for the onebag wordmark and its type sample. Sources: the project's case
+     study, product spec and README (535-shopping-agent/docs). */
+  :root { --ink: #141414; --muted: #6f6f6f; --soft: #8a8688; --line: #ece8ea;
+          --accent: #C8442B; --accent-ink: #a3361f; --rose: #E4A6C4; --accent-bg: #fbf0f4; --accent-bg2: #f3d9e5; --grey: #F2F3F5; }
+  html, body { margin: 0; background: #fafafa; }
+  body { -webkit-font-smoothing: antialiased; font-family: 'Instrument Sans', system-ui, sans-serif; color: var(--ink); }
+  .case-clip { width: 100%; overflow: clip; }
+  .case-frame { width: 1220px; position: relative; background: #fff; padding-bottom: 160px; }
+  * { box-sizing: border-box; }
+  p, h1, h2, h3, ul, ol, figure, blockquote { margin: 0; }
+  img { display: block; max-width: 100%; }
+  .wrap { padding: 0 114px; }
+  .section { padding-top: 160px; }
+  .h2 { font: 500 28px/1.2 'Instrument Sans', sans-serif; color: #000; }
+  .q { font: 500 28px/1.25 'Instrument Sans', sans-serif; color: #000; max-width: 900px; }
+  .label { font: 500 14px/1 'Instrument Sans', sans-serif; color: var(--accent-ink); }
+  .lead { font: 400 20px/1.4 'Instrument Sans', sans-serif; color: var(--accent-ink); }
+  .body { font: 400 16px/1.5 'Instrument Sans', sans-serif; color: var(--muted); }
+  .body b { font-weight: 500; color: var(--ink); }
+  .sub-h { font: 500 20px/1.3 'Instrument Sans', sans-serif; }
+  .sub-h + .body { margin-top: 12px; }
+  .split { display: grid; grid-template-columns: 300px 1fr; gap: 0 80px; }
+
+  /* ---------- hero: onebag's grey, two upright phones ---------- */
+  .hero { position: relative; height: 680px; overflow: hidden; background: var(--grey); }
+  .hero-text { position: absolute; left: 114px; top: 150px; width: 520px; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #fff;
+              box-shadow: 0 0 0 1px #e2e4e8; font: 500 14px/1 'Instrument Sans', sans-serif; color: var(--accent-ink); }
+  .hero-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .wordmark { margin-top: 26px; font: 800 96px/.9 'Unbounded', sans-serif; letter-spacing: -.06em; color: var(--accent); }
+  .slogan { margin-top: 18px; font: 500 24px/1.25 'Instrument Sans', sans-serif; color: var(--ink); }
+  .hero-lede { margin-top: 16px; font: 400 17px/1.5 'Instrument Sans', sans-serif; color: var(--muted); }
+  .hero-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; padding: 13px 22px; border-radius: 999px;
+              background: #212121; color: #fff; text-decoration: none; font: 500 15px/1 'Instrument Sans', sans-serif; transition: scale .15s; }
+  .hero-cta:active { scale: .96; }
+  .hero-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .phones { position: absolute; left: 700px; top: 70px; display: flex; gap: 26px; }
+  .phone { width: 228px; padding: 9px; border-radius: 40px; border: 3px solid transparent;
+           background: linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+                       linear-gradient(140deg, #e6e7e8 0%, #8d9093 18%, #d9dbdc 34%, #6d7073 52%, #c4c6c8 70%, #7e8184 86%, #dfe0e1 100%) border-box;
+           box-shadow: 0 2px 3px rgba(0,0,0,.12), 0 30px 60px rgba(20,20,30,.2); }
+  .phone img { border-radius: 30px; width: 100%; }
+  .phone + .phone { margin-top: 48px; }   /* upright, just a step lower */
+
+  /* ---------- outcome, first ---------- */
+  .outcome { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 72px; }
+  .stat { padding: 26px 24px 24px; border-radius: 20px; background: var(--accent-bg); }
+  .stat b { display: block; font: 300 56px/1 'Instrument Sans', sans-serif; color: var(--accent-ink); letter-spacing: -.01em; }
+  .stat span { display: block; margin-top: 10px; font: 500 17px/1.3 'Instrument Sans', sans-serif; }
+  .stat small { display: block; margin-top: 6px; font: 400 14px/1.4 'Instrument Sans', sans-serif; color: var(--muted); }
+  .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .meta dt { font: 500 14px/1 'Instrument Sans', sans-serif; color: var(--soft); }
+  .meta dd { margin: 12px 0 0; font: 400 16px/1.5 'Instrument Sans', sans-serif; color: var(--ink); }
+  .role { list-style: none; padding: 0; display: grid; gap: 10px; margin-top: 18px; }
+  .role li { position: relative; padding-left: 20px; font: 400 16px/1.5 'Instrument Sans', sans-serif; color: var(--muted); }
+  .role li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+  /* ---------- problem ---------- */
+  .jobs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .jobs li { padding: 28px 26px; border-radius: 20px; box-shadow: 0 0 0 1px var(--line); }
+  .jobs b { display: block; font: 300 40px/1 'Instrument Sans', sans-serif; color: var(--accent); }
+  .jobs h3 { margin-top: 14px; font: 500 19px/1.3 'Instrument Sans', sans-serif; }
+  .jobs p { margin-top: 10px; font: 400 15px/1.5 'Instrument Sans', sans-serif; color: var(--muted); }
+
+  /* ---------- research: the competitive gap ---------- */
+  .rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .rows li { display: grid; grid-template-columns: 260px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .rows b { font: 500 17px/1.35 'Instrument Sans', sans-serif; }
+  .rows span { font: 400 15px/1.45 'Instrument Sans', sans-serif; color: var(--muted); }
+  .rows .is-us b { color: var(--accent-ink); }
+  .rows .is-us span { color: var(--ink); }
+
+  /* ---------- development ---------- */
+  .decisions { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; counter-reset: d; }
+  .decisions li { position: relative; padding: 28px 28px 26px; border-radius: 20px; box-shadow: 0 0 0 1px var(--line); }
+  .decisions li::before { counter-increment: d; content: "0" counter(d); font: 500 15px/1 'Instrument Sans', sans-serif; color: var(--accent); }
+  .decisions h3 { margin-top: 14px; font: 500 19px/1.3 'Instrument Sans', sans-serif; }
+  .decisions p { margin-top: 10px; font: 400 15px/1.5 'Instrument Sans', sans-serif; color: var(--muted); }
+  details.more { margin-top: 24px; border-radius: 20px; box-shadow: 0 0 0 1px var(--line); }
+  details.more summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 22px 26px;
+                         font: 500 18px/1.3 'Instrument Sans', sans-serif; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary span { margin-left: auto; font: 400 15px/1.4 'Instrument Sans', sans-serif; color: var(--soft); }
+  details.more summary i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-bg); position: relative; transition: rotate .25s; }
+  details.more summary i::before, details.more summary i::after { content: ""; position: absolute; left: 9px; top: 14px; width: 12px; height: 2px; border-radius: 1px; background: var(--accent-ink); }
+  details.more summary i::after { rotate: 90deg; transition: rotate .25s; }
+  details.more[open] summary i::after { rotate: 0deg; }
+  details.more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 20px; }
+  .more-in { padding: 0 26px 26px; }
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .sw { border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+  .sw i { display: block; height: 70px; }
+  .sw div { padding: 10px 12px 12px; font: 400 13px/1.35 'Instrument Sans', sans-serif; color: var(--muted); }
+  .sw b { display: block; font: 500 14px/1.3 'Instrument Sans', sans-serif; color: var(--ink); }
+  .type { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .type > div { padding: 24px; border-radius: 16px; background: var(--grey); }
+  .type .s1 { font: 800 52px/1 'Unbounded', sans-serif; letter-spacing: -.05em; color: var(--accent); }
+  .type .s2 { font: 600 28px/1.15 'DM Sans', sans-serif; letter-spacing: -.01em; color: #212121; }
+  .type p { margin-top: 12px; font: 400 14px/1.45 'Instrument Sans', sans-serif; color: var(--muted); }
+  .rules { margin-top: 18px; padding-left: 20px; columns: 2; column-gap: 40px; }
+  .rules li { margin-bottom: 8px; break-inside: avoid; font: 400 15px/1.45 'Instrument Sans', sans-serif; color: var(--muted); }
+  .boards { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; margin-top: 18px; align-items: start; }
+  .boards img { border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+  .scrollbox { max-height: 760px; overflow: auto; border-radius: 16px; background: var(--grey); padding: 12px; }
+  .scrollbox img { width: 640px; margin: 0 auto; border-radius: 10px; }
+
+  /* ---------- final product: the flows, as rows of screens ---------- */
+  .flow { margin-top: 56px; }
+  .flow-head { display: flex; align-items: baseline; gap: 14px; }
+  .flow-head .n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #212121; color: #fff;
+                  font: 500 14px/1 'Instrument Sans', sans-serif; translate: 0 -3px; }
+  .flow-head h3 { font: 500 20px/1.3 'Instrument Sans', sans-serif; }
+  .flow-head p { margin-left: auto; font: 400 15px/1.4 'Instrument Sans', sans-serif; color: var(--muted); max-width: 440px; text-align: right; }
+  .strip { display: flex; gap: 18px; margin: 20px -114px 0; padding: 4px 114px 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .strip figure { flex: 0 0 188px; scroll-snap-align: start; }
+  .strip img { width: 188px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 22px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1), 0 0 0 1px rgba(0,0,0,.08); background: var(--grey); }
+  .strip figcaption { margin-top: 10px; font: 400 13px/1.45 'Instrument Sans', sans-serif; color: var(--muted); }
+  .strip figcaption b { display: block; font: 500 14px/1.35 'Instrument Sans', sans-serif; color: var(--ink); }
+  .strip figcaption em { display: block; font-style: normal; font: 500 12px/1.4 'Instrument Sans', sans-serif; color: var(--accent-ink); }
+  .opening { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 32px; }
+  .opening img { border-radius: 16px; box-shadow: 0 0 0 1px var(--line); }
+  .opening figcaption { margin-top: 8px; font: 400 13px/1.4 'Instrument Sans', sans-serif; color: var(--muted); }
+
+  /* ---------- outcomes ---------- */
+  .learned { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; counter-reset: l; }
+  .learned li { padding: 30px 30px 28px; border-radius: 20px; background: var(--accent-bg); }
+  .learned li::before { counter-increment: l; content: "0" counter(l); font: 500 15px/1 'Instrument Sans', sans-serif; color: var(--accent); }
+  .learned h3 { margin-top: 14px; font: 500 21px/1.3 'Instrument Sans', sans-serif; }
+  .learned p { margin-top: 12px; font: 400 15px/1.5 'Instrument Sans', sans-serif; color: var(--muted); }
+  .next { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+  .next li { padding: 26px 24px; border-radius: 20px; box-shadow: 0 0 0 1px var(--line); }
+  .next .label { color: var(--soft); }
+  .next b { display: block; margin-top: 12px; font: 500 18px/1.3 'Instrument Sans', sans-serif; }
+  .next p { margin-top: 8px; font: 400 15px/1.45 'Instrument Sans', sans-serif; color: var(--muted); }
+  .fine { margin-top: 56px; font: 400 14px/1.5 'Instrument Sans', sans-serif; color: var(--soft); }
+
+  /* things fade up as they come into view */
+  .rise { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .rise.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { opacity: 1; transform: none; transition: none; }
+    details.more summary i, details.more summary i::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="case-clip">
+<div class="case-frame" id="frame" data-frame-width="1220" data-crop="0">
+
+  <!-- ===== Overview ===== -->
+  <header class="hero" id="overview">
+    <div class="hero-text">
+      <span class="hero-tag"><i></i>Solo project · SI 535 Vibe Coding</span>
+      <p class="wordmark">onebag</p>
+      <p class="slogan">Save it. Agentify it. Snag it.</p>
+      <p class="hero-lede">A chat-first shopping agent for people who shop fashion across many brands. Save a find from anywhere, watch its price at every store, and keep, return or resell what you buy, all in one bag.</p>
+      <a class="hero-cta" href="../assets/onebag/prototype.html" target="_blank" rel="noopener">Try the clickable prototype ↗</a>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone"><img src="../assets/onebag/hero-match.jpg" alt=""></div>
+      <div class="phone"><img src="../assets/onebag/hero-home.jpg" alt=""></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- the outcome first: what exists at the end -->
+    <div class="outcome rise" aria-label="Outcome">
+      <div class="stat"><b>1</b><span>Working app</span><small>Designed and built solo, runs offline in demo mode</small></div>
+      <div class="stat"><b>31</b><span>Screens in 6 flows</span><small>27 captured from the running app</small></div>
+      <div class="stat"><b>11</b><span>Agent tools</span><small>The model talks, the tools hold the facts</small></div>
+      <div class="stat"><b>7</b><span>Design versions</span><small>Six in Figma, then the built app</small></div>
+    </div>
+
+    <dl class="meta rise">
+      <div><dt>My role</dt><dd>Product, UX/UI and front-end build, solo</dd></div>
+      <div><dt>Course</dt><dd>SI 535 Vibe Coding, University of Michigan</dd></div>
+      <div><dt>Timeline</dt><dd>Nov – Dec 2026</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Next.js, Three.js, Claude Code</dd></div>
+    </dl>
+
+    <section class="section" aria-labelledby="ov-h" style="padding-top:120px">
+      <div class="split rise">
+        <h2 class="h2" id="ov-h">Overview</h2>
+        <div>
+          <p class="body">The final project for SI 535, a course on building with AI. I set out to design a shopping agent and ended up building it, so that every design decision was tested on a real app instead of only in Figma.</p>
+          <p class="body" style="margin-top:16px">So the design and the build ran in a loop. The flows were designed in Figma, <b>built in Next.js with Claude Code</b>, and then pulled back into Figma as editable layers, where most of the iteration happened.</p>
+        </div>
+      </div>
+      <div class="split rise" style="margin-top:72px">
+        <h2 class="h2">My role</h2>
+        <ul class="role">
+          <li>Defined the product: three jobs (save, watch, decide) and where the agent stops and the brand takes over</li>
+          <li>Designed 6 flows and 31 screens, and a design system, through six versions in Figma</li>
+          <li>Built the app in Next.js and React with Claude Code, including the agent's 11 tools</li>
+          <li>Made the 3D opening animation in Three.js</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Problem statement ===== -->
+    <section class="section" id="problem-statement" aria-labelledby="ps-h">
+      <h2 class="q rise" id="ps-h">Shopping across brands means nine apps, forty tabs and a missed return window.</h2>
+      <p class="body rise" style="margin-top:20px;max-width:760px">People who buy fashion from many brands keep their wish list in screenshots, their prices in open tabs and their orders in email. Prices drop after you buy, the same item is cheaper at another store, and the return window closes before you decide. onebag puts all of it behind one conversation.</p>
+      <ul class="jobs">
+        <li class="rise"><b>Save</b><h3>Find it once</h3><p>A screenshot, a link, or “I tried it on in store”. The agent identifies the item, you confirm the match, and it finds the same listing at every store.</p></li>
+        <li class="rise"><b>Watch</b><h3>Let the agent wait</h3><p>Prices are checked every morning. When a watched item drops, a toast in the app and a message in chat arrive at the same moment.</p></li>
+        <li class="rise"><b>Decide</b><h3>Keep, return or resell</h3><p>Every order shows its return window counting down. When it closes, the countdown flips into a resale estimate.</p></li>
+      </ul>
+    </section>
+
+    <!-- ===== Research ===== -->
+    <section class="section" id="research" aria-labelledby="rs-h">
+      <div class="split rise">
+        <div>
+          <h2 class="h2" id="rs-h">Research</h2>
+          <p class="sub-h" style="margin-top:40px">The gap</p>
+          <p class="body">Shopping assistants stop at the moment you buy. Nothing follows an item from the first screenshot to the return window, across brands.</p>
+        </div>
+        <ul class="rows">
+          <li><b>ChatGPT, Perplexity, Gemini</b><span>Research before buying only. No bag that lasts, no orders.</span></li>
+          <li><b>Google AI Mode checkout</b><span>Built around search. Ignores everything after purchase.</span></li>
+          <li><b>Amazon Rufus</b><span>Amazon only.</span></li>
+          <li><b>Shop app (Shopify)</b><span>Mostly Shopify stores. Little conversation, returns are manual.</span></li>
+          <li><b>Honey, Capital One Shopping</b><span>Price only. No conversation, no orders.</span></li>
+          <li class="is-us"><b>onebag</b><span>Cross-brand and end to end: inspiration, watch, compare, bag, shipping and returns, with chat and app sharing one store of data.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Development ===== -->
+    <section class="section" id="development" aria-labelledby="dv-h">
+      <h2 class="h2 rise" id="dv-h">Key decisions</h2>
+      <ol class="decisions">
+        <li class="rise"><h3>Chat is the home screen, tabs are the memory</h3><p>Most jobs start as a question (“where’s my order?”). Saved, Bag and Orders hold the answers afterwards.</p></li>
+        <li class="rise"><h3>The user confirms every match</h3><p>Identifying a product from a screenshot can be wrong. Nothing is saved or watched until you say “yes, that one”.</p></li>
+        <li class="rise"><h3>Checkout and returns hand off to the brand</h3><p>onebag never takes payment. It opens the brand’s own cart or return page, already pointed at the right item.</p></li>
+        <li class="rise"><h3>The model talks, the tools hold the facts</h3><p>The agent never writes a price itself. Every tool returns data plus cards, and the UI renders prices from that data.</p></li>
+        <li class="rise"><h3>Zero-account demo mode</h3><p>Anyone can run it. A rule-based agent calls the same 11 tools offline, so every flow works the same way every time.</p></li>
+        <li class="rise"><h3>One store for the whole app</h3><p>Chat and tabs read the same data, so adding to the bag in chat updates the badge instantly, even across tabs.</p></li>
+      </ol>
+
+      <details class="more rise">
+        <summary>Design system<span>One pink, one red, and a lot of grey</span><i aria-hidden="true"></i></summary>
+        <div class="more-in">
+          <p class="body" style="margin-bottom:18px;max-width:760px">Rose carries the brand in header bands; Ember is saved for what matters, display type and prices. Everything else stays neutral so product photos can be loud.</p>
+          <div class="swatches">
+            <div class="sw"><i style="background:#E4A6C4"></i><div><b>Rose</b>#E4A6C4, bands and sheets</div></div>
+            <div class="sw"><i style="background:#C8442B"></i><div><b>Ember</b>#C8442B, display and prices</div></div>
+            <div class="sw"><i style="background:#212121"></i><div><b>Ink</b>#212121, text and buttons</div></div>
+            <div class="sw"><i style="background:#F2F3F5"></i><div><b>Background</b>#F2F3F5</div></div>
+            <div class="sw"><i style="background:#6E6A6C"></i><div><b>Muted</b>#6E6A6C, secondary text</div></div>
+            <div class="sw"><i style="background:#E2E4E8"></i><div><b>Hairline</b>#E2E4E8, dividers</div></div>
+          </div>
+          <div class="type">
+            <div><p class="s1">$72</p><p><b style="font-weight:500;color:var(--ink)">Unbounded ExtraBold</b> for display type, prices and the wordmark.</p></div>
+            <div><p class="s2">Where’s my order?</p><p><b style="font-weight:500;color:var(--ink)">DM Sans</b> for everything else. Headings SemiBold 22 and 18, body Regular.</p></div>
+          </div>
+          <ul class="rules">
+            <li>Radius: pill for buttons and chips, 24 for bands and sheets, 16 for cards, 12 for images.</li>
+            <li>Sentence case everywhere.</li>
+            <li>Prices always show the struck original and the current price, never “−$18”.</li>
+            <li>Images get a 1 px, 10% black inset outline so white products don’t melt into white cards.</li>
+            <li>Buttons scale to 0.96 when pressed; every motion has a reduced-motion fallback.</li>
+          </ul>
+          <div class="boards"><img src="../assets/onebag/library.jpg" alt="onebag's visual library: type and radius" loading="lazy"><img src="../assets/onebag/components.jpg" alt="onebag's component library" loading="lazy"></div>
+        </div>
+      </details>
+
+      <details class="more rise">
+        <summary>Iterations<span>Six versions in Figma, then the built app</span><i aria-hidden="true"></i></summary>
+        <div class="more-in">
+          <p class="body" style="margin-bottom:18px;max-width:760px">From low-fi wireframes to a sticker-on-paper style, a nine-style comparison, and a final pass that rounded the type and simplified colour. A seventh page, “v7 · Built app”, holds the screens pulled back from the running app. Most changes came from seeing screens live in code: square cards fought a round typeface, “−$18” made people do maths, nine heading sizes read as noise.</p>
+          <div class="scrollbox"><img src="../assets/onebag/iterations.jpg" alt="UI iteration log, each change with a before and after" loading="lazy"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== Final product ===== -->
+    <section class="section" id="final-product" aria-labelledby="fp-h">
+      <h2 class="h2 rise" id="fp-h">Final product</h2>
+      <p class="body rise" style="margin-top:16px;max-width:760px">Six flows, thirty-one screens, captured from the running app. Codes match the Figma file: A is Chat, B is Saved and prices, C is Bag and Orders. Scroll each row sideways.</p>
+      <div id="flows"></div>
+
+      <div class="split rise" style="margin-top:110px">
+        <div>
+          <p class="sub-h">The opening</p>
+          <p class="body">A real 3D scene built with Three.js, not a video. A parcel drops in, its tape peels off, and the onebag wordmark jumps out letter by letter as gummy type in the brand red. The sign-in sheet slides up as it lands.</p>
+        </div>
+        <div></div>
+      </div>
+      <div class="opening rise">
+        <figure><img src="../assets/onebag/intro/1-drop.jpg" alt="" loading="lazy"><figcaption>The parcel lands</figcaption></figure>
+        <figure><img src="../assets/onebag/intro/2-tape.jpg" alt="" loading="lazy"><figcaption>The tape peels off</figcaption></figure>
+        <figure><img src="../assets/onebag/intro/3-pop.jpg" alt="" loading="lazy"><figcaption>Letters jump out</figcaption></figure>
+        <figure><img src="../assets/onebag/intro/4-bag.jpg" alt="" loading="lazy"><figcaption>A shopping bag rides in</figcaption></figure>
+        <figure><img src="../assets/onebag/intro/5-mailer.jpg" alt="" loading="lazy"><figcaption>Then a poly mailer</figcaption></figure>
+        <figure><img src="../assets/onebag/intro/6-land.jpg" alt="" loading="lazy"><figcaption>The wordmark lands</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== Outcomes ===== -->
+    <!-- DRAFT: the reflection was drafted from Dani's points; rewrite it in her own voice -->
+    <section class="section" id="outcomes" aria-labelledby="oc-h">
+      <h2 class="h2 rise" id="oc-h">What I learned</h2>
+      <ol class="learned">
+        <li class="rise"><h3>AI is fast, not finished</h3><p>An AI agent can turn a UI idea into a working prototype very quickly, but look closely and something always feels off. I could not trust its UI judgement on its own; every screen still needed a person to review and fix it.</p></li>
+        <li class="rise"><h3>Code exposed what Figma hid</h3><p>Rules that looked fine on static frames broke in the build. Most of the iteration log came from seeing the screens live.</p></li>
+      </ol>
+      <ul class="next">
+        <li class="rise"><span class="label">If I kept going</span><b>A/B test the daily brief</b><p>Both versions are designed and built; I haven’t yet seen which one people actually open.</p></li>
+        <li class="rise"><span class="label">If I kept going</span><b>Connect real store data</b><p>The demo catalogue proves the flows, but matching prices across real retailers is the hard, unsolved part.</p></li>
+        <li class="rise"><span class="label">If I kept going</span><b>Test with cross-brand shoppers</b><p>Every flow works in the demo; next is watching real cross-brand shoppers use it.</p></li>
+      </ul>
+      <p class="fine rise">SI 535 final project, University of Michigan. Product photos belong to their brands and are used for a class demo only.</p>
+    </section>
+  </div>
+</div>
+</div>
+
+<script>
+  // the 1220 px frame, scaled to the window (projects.html reads this zoom for its anchors)
+  const frame = document.getElementById("frame");
+  const fit = () => { frame.style.zoom = document.documentElement.clientWidth / 1220; };
+  fit();
+  addEventListener("resize", fit);
+
+  // the six flows, as rows of screens (codes as in the Figma file; "design" = a state that was designed, not built)
+  (() => {
+    const FLOWS = [
+      ["Sign in and daily brief", "Open the app and see today’s brief. Three variants were designed for an A/B test.", [
+        ["C5", "Sign in", "Sign in or Sign up after the opening animation."],
+        ["A0a", "Brief, variant A", "A full-screen newsletter on the first open of the day.", 1],
+        ["A0d", "Brief, variant A2", "One poster for the biggest news, colour blocks instead of cards."],
+        ["A0b", "Brief, variant B", "The brief is the agent’s first message; follow-ups go right below.", 1],
+        ["A0c", "Brief, collapsed", "After reading, the brief folds into one line at the top of the chat.", 1]]],
+      ["Chat home", "The landing page, adding a find, and every past chat.", [
+        ["A1", "Home", "Today cards for price drops, deliveries and return windows."],
+        ["A2", "Add a find", "“+” opens the camera and recent photos."],
+        ["A13b", "All chats", "Tap the wordmark for search, new chat and history."]]],
+      ["Save a find, then watch it", "From a screenshot, link or description to watching the price at every store.", [
+        ["A3", "Screenshot to match", "You confirm before anything is saved."],
+        ["A5", "Paste a link", "Pinterest, Instagram or a brand link, matched and saved."],
+        ["A6", "Describe it", "No link or photo: describe what you tried on in store."],
+        ["A4b", "Match stores", "Confirm each store once."],
+        ["A4", "Compare and watch", "Every store’s price, then watch."]]],
+      ["Find and buy", "Ask for something, add it to the bag, check out on each brand’s own site.", [
+        ["A7", "Find and add to bag", "Cards with Bag and Watch; the bag badge updates live."],
+        ["C1", "Bag", "Grouped by brand, with a cheaper-elsewhere tag."],
+        ["C2", "Bag, empty", "An empty state that opens Chat."]]],
+      ["Watch prices", "Saved items, live price checks, and the price-drop moment in the app and in chat.", [
+        ["B1", "Saved", "Filter by price drop or where you saw it."],
+        ["B2", "Saved, empty", "Buttons start the add-a-find flow."],
+        ["B3", "Item detail", "30-day price history and every store."],
+        ["B3b", "Refreshing", "Rows keep the last price while new prices load."],
+        ["B3c", "Refresh failed", "Cached prices stay on screen; no blank states.", 1],
+        ["B4", "Price-drop toast", "Arrives with the chat message at the same moment."],
+        ["A8", "Price drop in chat", "A message when a watched price drops."],
+        ["B5", "Ask about this", "“Ask” on any item opens chat with it attached."]]],
+      ["Orders, returns and resale", "After it arrives: keep it, return it, or resell it.", [
+        ["C3", "Orders", "Most urgent return window first."],
+        ["A9", "Where is my order", "An order card that opens the detail."],
+        ["C4", "Order detail", "Tracking and the return window."],
+        ["A10", "Return, reason", "Check eligibility, then pick a reason."],
+        ["A11", "Return, confirm", "Opens the brand’s own return page."],
+        ["C6", "Window closes", "“25 days left” flips into a resale estimate."],
+        ["A12", "Resale estimate", "Past the window: keep it or resell it."]]],
+    ];
+    document.getElementById("flows").innerHTML = FLOWS.map(([h, p, shots], i) => `
+      <div class="flow rise">
+        <div class="flow-head"><span class="n">${i + 1}</span><h3>${h}</h3><p>${p}</p></div>
+        <div class="strip" tabindex="0" aria-label="${h}, screens">${shots.map(([code, name, cap, design]) => `
+          <figure><img src="../assets/onebag/screens/${code}.jpg" alt="${code} ${name}" loading="lazy">
+            <figcaption><b>${code} ${name}</b>${design ? "<em>Designed, not built</em>" : ""}${cap}</figcaption></figure>`).join("")}
+        </div>
+      </div>`).join("");
+  })();
+
+  // fade blocks up as they come into view
+  (() => {
+    const els = [...document.querySelectorAll(".rise")];
+    if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(e => io.observe(e));
+  })();
+
+  // section anchors for projects.html's side menu (frame px, 20 above each title)
+  (() => {
+    const at = id => { const el = document.getElementById(id); let y = 0; for (let e = el; e && e !== frame; e = e.offsetParent) y += e.offsetTop; return y; };
+    const update = () => {
+      window.caseSections = { overview: 0, "problem statement": at("ps-h") - 20, research: at("rs-h") - 20,
+                              development: at("dv-h") - 20, "final product": at("fp-h") - 20, outcomes: at("oc-h") - 20 };
+    };
+    update();
+    document.fonts?.ready.then(update);
+    addEventListener("load", update);
+    document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", update));   // opening a fold moves what is below it
+  })();
+</script>
+</body>
+</html>
